@@ -23,7 +23,7 @@ Layout:
 
 ## Setup
 ```
-git clone <repo-url> ai-slop
+git clone https://github.com/memaro-123/BFS2 ai-slop
 cd ai-slop
 py -3.13 -m venv .venv_win
 .venv_win\Scripts\activate
