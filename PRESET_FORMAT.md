@@ -122,7 +122,7 @@ Existing `latency.json` (clean 30, crunch 30, treadplate 35, metal 36) used
 cross-correlation. Measure every chain template the same way; do not trust
 impulse onset or `reported_latency_samples`.
 
-## 8. Slot-map status (blueprint 24 slots)
+## 8. Slot-map status (blueprint 22 slots)
 
 | Slots | Mapping | Status |
 |---|---|---|
@@ -130,14 +130,12 @@ impulse onset or `reported_latency_samples`.
 | 1 comp gain | `FX2.LA2A` **p1** | **verified** (preset 11: gain 85/100→p1=0.845, peak_reduction 73/100→p2=0.725; p3 mode +10=0 / gain-reduction=0.5 / output+4=1.0; p0 unmapped) |
 | 2–4 drive | per-pedal pN (below) | **verified** presets 05–09; TS9 insertion into a real rig = sigPath-only at position 1, scenes unchanged (verdict CONFIRMED) |
 | 5–10 amp panel | §3 table | **verified** (re-confirmed by user gain min/max pair: only AmpHead p0 + embedded preamp p13 change) |
-| 11 resonance/depth | `bias.poweramp` p6+p7 (pair) | strong continuous effects; pair hypothesis |
-| 12 bright/sag | candidates `bias.preamp` p9/p22, `bias.poweramp` p11/p12 | unresolved (effect ≠ identity); note: '67 Blackface amp exposes **no Bright switch** in its panel (user report), so this may be amp-model-dependent or advanced-panel-only |
-| 13 cab mic position | cab sigPath param **7** | **verified** by user micleft/micrigh pair (only cab p7 0→1 changes). p7 is a *symmetric* axis: v ≡ 1−v bit-identical audio, center ≠ edges (sweep-verified). Former p9 guess is a different continuous cab param (mic distance-ish). Embedded `bias.cab2` copies are ignored by the loader — sigPath cab params govern audio, no sync either way |
-| 14–16 chorus | ChorusStereo p0/p1/p2 = treble/bass/intensity | **verified** (preset 13); p3=width, p4=rate exist but are not sampled |
-| 17–19 delay | Delay p0/p1/p2 = time(×1000 ms)/feedback/level | **verified** (presets 14, 18); p3=tone, p4=bpm_sync (ON=0 per preset 14). Tape: Echoplex p0=input_vol, p1=sustain, p2=vol, p3=echo_time (0.50→264 ms; NOT ×1000), p4=treble, p5=bass, p6=pan, p7=bpm_sync (OFF=1 default; renderings force OFF). Digital Delay bpm_sync p4 also defaults OFF=1 in renderings |
-| 20–22 reverb | DigitalReverb p0/p1/p2 = reverb/tone/length; AmbientReverb p0/p1/p2 = mix/liveness/decay | **verified** (presets 16–18); modes: DigitalReverb p3 plate=0.65/hall=0.55/chamber=0.45/room=0.35 (inferred from factory discrete sweep), AmbientReverb p3 plate=0/playmod=0.1/shimmer=0.2/shine=0.3/pherb=0.4 |
+| 11 cab mic position | cab sigPath param **7** | **verified** by user micleft/micrigh pair (only cab p7 0→1 changes). p7 is a *symmetric* axis: v ≡ 1−v bit-identical audio, center ≠ edges (sweep-verified). Former p9 guess is a different continuous cab param (mic distance-ish). Embedded `bias.cab2` copies are ignored by the loader — sigPath cab params govern audio, no sync either way |
+| 12–14 chorus | ChorusStereo p0/p1/p2 = treble/bass/intensity | **verified** (preset 13); p3=width, p4=rate exist but are not sampled |
+| 15–17 delay | Delay p0/p1/p2 = time(×1000 ms)/feedback/level | **verified** (presets 14, 18); p3=tone, p4=bpm_sync (ON=0 per preset 14). Tape: Echoplex p0=input_vol, p1=sustain, p2=vol, p3=echo_time (0.50→264 ms; NOT ×1000), p4=treble, p5=bass, p6=pan, p7=bpm_sync (OFF=1 default; renderings force OFF). Digital Delay bpm_sync p4 also defaults OFF=1 in renderings |
+| 18–20 reverb | DigitalReverb p0/p1/p2 = reverb/tone/length; AmbientReverb p0/p1/p2 = mix/liveness/decay | **verified** (presets 16–18); modes: DigitalReverb p3 plate=0.65/hall=0.55/chamber=0.45/room=0.35 (inferred from factory discrete sweep), AmbientReverb p3 plate=0/playmod=0.1/shimmer=0.2/shine=0.3/pherb=0.4 |
 | — EQ4 module | FX2.EQ4 p0/p1/p2/p3 = low/middle/high/band4, dB=(v−0.5)×30 | **verified** (preset 12). Not the globalSettings EQ the renderer drives — see §8 note |
-| 23 output trim | bottomBar outputLevel | fixed 0.5 at inference per blueprint |
+| 21 output trim | bottomBar outputLevel | fixed 0.5 at inference per blueprint |
 
 Device → dspId representatives (no exact BIAS equivalents exist for some blueprint names):
 `od_ts9`→FX2.TS9, `od_klon_bd`→FX2.KlonCentaur, `dist_ds1`→FX2.DsOne (**Boss DS-1**, formerly mislabeled `dist_rat`; the ProCo RAT "Mouse" is a BiasDistortion variant and is not captured),

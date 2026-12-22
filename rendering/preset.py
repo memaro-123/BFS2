@@ -238,7 +238,7 @@ class PresetBuilder:
                 set_param(amp_mod['param'], pid, float(slots[slot]))
                 expected['amp_panel'] = expected.get('amp_panel', {})
                 expected['amp_panel'][pid] = float(slots[slot])
-            # Slot 13: cab mic position -> cab sigPath param (verified).
+            # Slot 11: cab mic position -> cab sigPath param (verified).
             set_param(cab_mod['param'], config.SLOT_CAB_PARAM, float(slots[11]))
             expected['cab'] = {config.SLOT_CAB_PARAM: float(slots[11])}
         return expected

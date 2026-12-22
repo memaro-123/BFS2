@@ -25,8 +25,8 @@ BACKBONE = "m-a-p/MERT-v1-95M"
 SAMPLE_RATE = 16000          # MERT native rate (resample from 44.1kHz)
 CLIP_SECONDS = 5.0           # Matches rendered 5.0s clips (blueprint v6.0)
 CLIP_SAMPLES = int(SAMPLE_RATE * CLIP_SECONDS)  # 80000
-NUM_SLOTS = 24
-SLOT23_VALUE = 0.5
+NUM_SLOTS = 22
+SLOT21_VALUE = 0.5
 
 # Head dims
 CLASSIFIER_DIM = 256

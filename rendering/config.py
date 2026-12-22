@@ -18,7 +18,7 @@ GAIN_DB = -12.0
 BUFFER_SIZE = 512
 WAV_SUBTYPE = "PCM_16"
 DEFAULT_SEED = 52
-SLOT23_VALUE = 0.5
+SLOT21_VALUE = 0.5
 
 AMPS = ["clean_blackface", "crunch_lead800", "highgain_treadplate", "metal_satan"]
 HIGHGAIN_AMPS = {"highgain_treadplate", "metal_satan"}

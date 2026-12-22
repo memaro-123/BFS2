@@ -2,7 +2,7 @@
 
 Combines:
 * Cross-Entropy over 5 rig classification heads (label smoothing)
-* Masked Smooth L1 / Huber over the 24-slot knob vector (active slots only)
+* Masked Smooth L1 / Huber over the 22-slot knob vector (active slots only)
 * InfoNCE contrastive loss over per-stream embeddings
 
 Total: L = w_ce * L_ce + w_reg * L_reg + w_con * L_con
@@ -51,7 +51,7 @@ class MultiTaskLoss(nn.Module):
     def slot_loss(self, pred_slots: torch.Tensor, target_slots: torch.Tensor, active_mask: torch.Tensor) -> torch.Tensor:
         """Masked Huber loss over active slots only."""
         loss = F.huber_loss(pred_slots, target_slots, delta=self.huber_delta, reduction="none")
-        # loss: (B, 24); mask: (B, 24)
+        # loss: (B, 22); mask: (B, 22)
         masked = loss * active_mask
         denom = active_mask.sum().clamp(min=1.0)
         return masked.sum() / denom

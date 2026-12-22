@@ -10,7 +10,7 @@ def rng_for(seed, pass_id, shard_key, index):
 
 def empty_slots():
     slots = [0.0] * 22
-    slots[21] = config.SLOT23_VALUE
+    slots[21] = config.SLOT21_VALUE
     return slots
 
 

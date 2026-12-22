@@ -86,7 +86,7 @@ without an embedded BiasAmp2) and repeat this fingerprint process.
 | Digital reverb (16) | FX2.DigitalReverb | p0 reverb, p1 tone, p2 length, p3 mode | p3 discrete: **plate=0.65**, hall=0.55, chamber=0.45, room=0.35 (factory sweep {0.35,0.45,0.55,0.65}; only plate ground-sampled) | V/I |
 | Ambient reverb (17,18) | FX2.AmbientReverb | p0 mix, p1 liveness, p2 decay, p3 mode | p3 step 0.1: plate=0.0, platemod=0.1, shimmer=0.2, shine=0.3, pherb=0.4; mix/liveness/decay ✓ on 17+18 | V |
 
-## 4. Canonical slot map (24 slots)
+## 4. Canonical slot map (22 slots)
 
 | Slot | Device knob | pN | Status |
 |---|---|---|---|
@@ -94,13 +94,11 @@ without an embedded BiasAmp2) and repeat this fingerprint process.
 | 1 | LA2A gain | **p1** (was p0 — corrected) | verified |
 | 2–4 | drive knobs | per-pedal (table §2) | verified |
 | 5–10 | amp gain/bass/mid/treble/presence/master | AmpHead p0–p5 | verified |
-| 11 | resonance/depth | `bias.poweramp` p6+p7 | hypothesis (unchanged) |
-| 12 | bright/sag | `bias.preamp` p22 | hypothesis (unchanged) |
-| 13 | cab mic position | AmpCab p7 | verified |
-| 14–16 | chorus treble/bass/intensity | p0/p1/p2 | verified (width=p3, rate=p4 unsampled) |
-| 17–19 | delay time/feedback/level | p0/p1/p2 | verified (tone unsampled; tape: input_vol/sustain/vol) |
-| 20–22 | reverb mix-or-reverb/tone/length | p0/p1/p2 | verified (modes unsampled) |
-| 23 | output trim | bottomBar outputLevel | fixed 0.5 |
+| 11 | cab mic position | AmpCab p7 | verified |
+| 12–14 | chorus treble/bass/intensity | p0/p1/p2 | verified (width=p3, rate=p4 unsampled) |
+| 15–17 | delay time/feedback/level | p0/p1/p2 | verified (tone unsampled; tape: input_vol/sustain/vol) |
+| 18–20 | reverb mix-or-reverb/tone/length | p0/p1/p2 | verified (modes unsampled) |
+| 21 | output trim | bottomBar outputLevel | fixed 0.5 |
 
 Sampler limitations (deliberate, unchanged): Pass 3 gate only samples p0
 (`PASS3_KNOBS_OVERRIDE`); DistortionX bass/vol/gain/boost, chorus

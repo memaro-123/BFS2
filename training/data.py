@@ -2,7 +2,7 @@
 
 Reads rendered clips + manifests from ``renders_v52/pass{1-4}/{shard}/``,
 builds (Stream A full mix, Stream B guitar stem) audio pairs, and returns
-rig labels + 24-slot knob targets with an active-slot mask.
+rig labels + 22-slot knob targets with an active-slot mask.
 
 Stream A = wet guitar render optionally remixed with a backing track
 (blueprint: guitar-to-mix SNR -3 to +6 dB).
@@ -42,18 +42,15 @@ SLOT_TO_COMPONENT: Dict[int, str] = {
     9: "amp",
     10: "amp",
     11: "amp",
-    12: "amp",
-    13: "amp",
+    12: "chorus",
+    13: "chorus",
     14: "chorus",
-    15: "chorus",
-    16: "chorus",
+    15: "delay",
+    16: "delay",
     17: "delay",
-    18: "delay",
-    19: "delay",
+    18: "reverb",
+    19: "reverb",
     20: "reverb",
-    21: "reverb",
-    22: "reverb",
-    # Slot 23 (output trim) is fixed 0.5 at inference -> not trained
 }
 
 COMPONENT_SLOTS: Dict[str, List[int]] = {}
@@ -62,10 +59,10 @@ for _slot, _comp in SLOT_TO_COMPONENT.items():
 
 
 def rig_ids_to_active_mask(rig_ids: Dict[str, object]) -> np.ndarray:
-    """Build a length-24 bool mask of trainable slots from ``rig_ids``.
+    """Build a length-22 bool mask of trainable slots from ``rig_ids``.
 
     A slot is active (trainable) if its component appears in ``rig_ids`` with
-    a truthy / non-None value. Slot 23 (fixed output trim) is always masked.
+    a truthy / non-None value. Slot 21 (fixed output trim) is always masked.
     """
     mask = np.zeros(train_config.NUM_SLOTS, dtype=np.float32)
     active_components = set()
@@ -232,8 +229,8 @@ class MERTDataset(Dataset):
         audio_a: (T,) float32  -- Stream A full mix
         audio_b: (T,) float32  -- Stream B guitar stem proxy
         rig_labels: dict[str, Tensor]  -- class indices per rig head
-        slots: (24,) float32  -- target knob vector
-        active_mask: (24,) float32  -- 1.0 for trainable slots
+        slots: (22,) float32  -- target knob vector
+        active_mask: (22,) float32  -- 1.0 for trainable slots
     """
 
     def __init__(
