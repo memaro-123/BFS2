@@ -1,0 +1,11 @@
+{
+  "sample_rate": 44100,
+  "buffer_size": 512,
+  "method": "impulse response peak (median of -20/-12/-6 dBFS clicks)",
+  "lags": {
+    "clean_blackface": 30,
+    "crunch_lead800": 30,
+    "highgain_treadplate": 35,
+    "metal_satan": 36
+  }
+}

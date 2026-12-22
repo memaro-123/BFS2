@@ -1,0 +1,915 @@
+{
+  "schema_version": "1.0",
+  "num_canonical_slots": 24,
+  "slot_groups": {
+    "0-3": "Pre-FX/OD",
+    "4-9": "Amp Core",
+    "10-13": "Amp Secondary/Cab",
+    "14-19": "Mod/Delay",
+    "20-23": "Reverb/Gate"
+  },
+  "slots": [
+    {
+      "slot": 0,
+      "group": "Pre-FX/OD",
+      "role": "Compressor / Sustain",
+      "device_types": [
+        "Compressor"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.Compressor",
+        "FX2.LA2A",
+        "FX2.AdvComp",
+        "FX2.BlueComp",
+        "FX2.RedComp",
+        "FX2.BBEOpticalComp",
+        "FX2.ThreeBandComp",
+        "FX2.CompRack"
+      ],
+      "default_param_key": "param_0",
+      "observed_ranges": {
+        "FX2.Compressor": {
+          "param_key": "param_0",
+          "min": 0.3100000023841858,
+          "max": 0.8799999952316284,
+          "default": 0.3499999940395355
+        },
+        "FX2.LA2A": {
+          "param_key": "param_0",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0
+        },
+        "FX2.AdvComp": {
+          "param_key": "param_0",
+          "min": 0.5,
+          "max": 0.6899999976158142,
+          "default": 0.5600000023841858
+        }
+      }
+    },
+    {
+      "slot": 1,
+      "group": "Pre-FX/OD",
+      "role": "Overdrive / Boost Drive",
+      "device_types": [
+        "Overdrive/Distortion"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.TS9",
+        "BiasDistortion",
+        "FX2.KlonCentaur",
+        "FX2.Booster",
+        "FX2.Fuzz",
+        "FX2.SparkBooster",
+        "FX2.FuzzModeler",
+        "FX2.JimiMXRSiFuzz"
+      ],
+      "default_param_key": "param_0",
+      "observed_ranges": {
+        "FX2.TS9": {
+          "param_key": "param_0",
+          "min": 0.0,
+          "max": 0.7900000810623169,
+          "default": 0.3799999952316284
+        },
+        "BiasDistortion": {
+          "param_key": "param_0",
+          "min": 0.008499972522258759,
+          "max": 0.6288999915122986,
+          "default": 0.5600000023841858
+        },
+        "FX2.KlonCentaur": {
+          "param_key": "param_0",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.25999999046325684
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "group": "Pre-FX/OD",
+      "role": "Overdrive / Distortion Tone",
+      "device_types": [
+        "Overdrive/Distortion"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.TS9",
+        "BiasDistortion",
+        "FX2.KlonCentaur",
+        "FX2.Booster",
+        "FX2.Fuzz",
+        "FX2.SparkBooster",
+        "FX2.FuzzModeler",
+        "FX2.JimiMXRSiFuzz"
+      ],
+      "default_param_key": "param_1",
+      "observed_ranges": {
+        "FX2.TS9": {
+          "param_key": "param_1",
+          "min": 0.26999998092651367,
+          "max": 1.0,
+          "default": 0.5
+        },
+        "BiasDistortion": {
+          "param_key": "param_1",
+          "min": 0.2320999652147293,
+          "max": 1.0,
+          "default": 0.2320999652147293
+        },
+        "FX2.KlonCentaur": {
+          "param_key": "param_1",
+          "min": 0.2800000011920929,
+          "max": 0.800000011920929,
+          "default": 0.41999998688697815
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "group": "Pre-FX/OD",
+      "role": "Overdrive / Output Level",
+      "device_types": [
+        "Overdrive/Distortion",
+        "Pitch/Filter"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.TS9",
+        "BiasDistortion",
+        "FX2.KlonCentaur",
+        "FX2.Booster",
+        "FX2.Fuzz",
+        "FX2.SparkBooster",
+        "FX2.FuzzModeler",
+        "FX2.JimiMXRSiFuzz"
+      ],
+      "default_param_key": "param_2",
+      "observed_ranges": {
+        "FX2.TS9": {
+          "param_key": "param_2",
+          "min": 0.20000001788139343,
+          "max": 1.0,
+          "default": 0.4200000464916229
+        },
+        "BiasDistortion": {
+          "param_key": "param_2",
+          "min": 0.28930410742759705,
+          "max": 0.5825045108795166,
+          "default": 0.4825045168399811
+        },
+        "FX2.KlonCentaur": {
+          "param_key": "param_2",
+          "min": 0.320000022649765,
+          "max": 1.0,
+          "default": 0.4300000071525574
+        }
+      }
+    },
+    {
+      "slot": 4,
+      "group": "Amp Core",
+      "role": "Amp Gain / Preamp Drive",
+      "device_types": [
+        "Amp"
+      ],
+      "candidate_dsp_ids": [
+        "bias.transformer",
+        "bias.preamp",
+        "bias.poweramp",
+        "BiasAmp2",
+        "FX2.SV20C",
+        "bias.bluespoweramp",
+        "bias.crunchpoweramp",
+        "FX2.Bassman50Silver"
+      ],
+      "default_param_key": "param_0",
+      "observed_ranges": {
+        "bias.transformer": {
+          "param_key": "param_0",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        "bias.preamp": {
+          "param_key": "param_0",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0
+        },
+        "bias.poweramp": {
+          "param_key": "param_0",
+          "min": 0.16699999570846558,
+          "max": 0.8330000042915344,
+          "default": 0.8330000042915344
+        }
+      }
+    },
+    {
+      "slot": 5,
+      "group": "Amp Core",
+      "role": "Amp Bass EQ",
+      "device_types": [
+        "Amp",
+        "EQ"
+      ],
+      "candidate_dsp_ids": [
+        "bias.transformer",
+        "bias.preamp",
+        "bias.poweramp",
+        "BiasAmp2",
+        "FX2.SV20C",
+        "bias.bluespoweramp",
+        "bias.crunchpoweramp",
+        "FX2.Bassman50Silver"
+      ],
+      "default_param_key": "param_1",
+      "observed_ranges": {
+        "bias.transformer": {
+          "param_key": "param_1",
+          "min": 0.0,
+          "max": 0.5,
+          "default": 0.0
+        },
+        "bias.preamp": {
+          "param_key": "param_1",
+          "min": 0.0,
+          "max": 0.5318347811698914,
+          "default": 0.4362879991531372
+        },
+        "bias.poweramp": {
+          "param_key": "param_1",
+          "min": 0.5,
+          "max": 1.0,
+          "default": 1.0
+        }
+      }
+    },
+    {
+      "slot": 6,
+      "group": "Amp Core",
+      "role": "Amp Mid EQ",
+      "device_types": [
+        "Amp",
+        "EQ"
+      ],
+      "candidate_dsp_ids": [
+        "bias.transformer",
+        "bias.preamp",
+        "bias.poweramp",
+        "BiasAmp2",
+        "FX2.SV20C",
+        "bias.bluespoweramp",
+        "bias.crunchpoweramp",
+        "FX2.Bassman50Silver"
+      ],
+      "default_param_key": "param_2",
+      "observed_ranges": {
+        "bias.transformer": {
+          "param_key": "param_2",
+          "min": 0.20369139313697815,
+          "max": 1.0,
+          "default": 0.5
+        },
+        "bias.preamp": {
+          "param_key": "param_2",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0
+        },
+        "bias.poweramp": {
+          "param_key": "param_2",
+          "min": 0.30189189314842224,
+          "max": 0.8975589871406555,
+          "default": 0.6475589871406555
+        }
+      }
+    },
+    {
+      "slot": 7,
+      "group": "Amp Core",
+      "role": "Amp Treble EQ",
+      "device_types": [
+        "Amp",
+        "EQ"
+      ],
+      "candidate_dsp_ids": [
+        "bias.transformer",
+        "bias.preamp",
+        "bias.poweramp",
+        "BiasAmp2",
+        "FX2.SV20C",
+        "bias.bluespoweramp",
+        "bias.crunchpoweramp",
+        "FX2.Bassman50Silver"
+      ],
+      "default_param_key": "param_3",
+      "observed_ranges": {
+        "bias.transformer": {
+          "param_key": "param_3",
+          "min": 0.010061000473797321,
+          "max": 0.6767578125,
+          "default": 0.3201430141925812
+        },
+        "bias.preamp": {
+          "param_key": "param_3",
+          "min": 0.0,
+          "max": 0.6394773721694946,
+          "default": 0.507328987121582
+        },
+        "bias.poweramp": {
+          "param_key": "param_3",
+          "min": 0.001000000047497451,
+          "max": 0.0010000000474974513,
+          "default": 0.001000000047497451
+        }
+      }
+    },
+    {
+      "slot": 8,
+      "group": "Amp Core",
+      "role": "Amp Presence",
+      "device_types": [
+        "Amp"
+      ],
+      "candidate_dsp_ids": [
+        "bias.transformer",
+        "bias.preamp",
+        "bias.poweramp",
+        "BiasAmp2",
+        "FX2.SV20C",
+        "bias.bluespoweramp",
+        "bias.crunchpoweramp",
+        "FX2.Bassman50Silver"
+      ],
+      "default_param_key": "param_4",
+      "observed_ranges": {
+        "bias.transformer": {
+          "param_key": "param_4",
+          "min": 0.10265260189771652,
+          "max": 0.8383200168609619,
+          "default": 0.2705075144767761
+        },
+        "bias.preamp": {
+          "param_key": "param_4",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0
+        },
+        "bias.poweramp": {
+          "param_key": "param_4",
+          "min": 0.0,
+          "max": 0.004999999888241291,
+          "default": 0.0
+        }
+      }
+    },
+    {
+      "slot": 9,
+      "group": "Amp Core",
+      "role": "Amp Master Volume",
+      "device_types": [
+        "Amp"
+      ],
+      "candidate_dsp_ids": [
+        "bias.transformer",
+        "bias.preamp",
+        "bias.poweramp",
+        "BiasAmp2",
+        "FX2.SV20C",
+        "bias.bluespoweramp",
+        "bias.crunchpoweramp",
+        "FX2.Bassman50Silver"
+      ],
+      "default_param_key": "param_5",
+      "observed_ranges": {
+        "bias.transformer": {
+          "param_key": "param_5",
+          "min": 0.1599999964237213,
+          "max": 0.8080080151557922,
+          "default": 0.7142580151557922
+        },
+        "bias.preamp": {
+          "param_key": "param_5",
+          "min": 0.1582030951976776,
+          "max": 0.699023425579071,
+          "default": 0.5
+        },
+        "bias.poweramp": {
+          "param_key": "param_5",
+          "min": 0.2199999988079071,
+          "max": 1.0,
+          "default": 0.4873709976673126
+        }
+      }
+    },
+    {
+      "slot": 10,
+      "group": "Amp Secondary/Cab",
+      "role": "Post-Amp Graphic/Parametric EQ",
+      "device_types": [
+        "EQ"
+      ],
+      "candidate_dsp_ids": [
+        "bias.eq1",
+        "bias.tonestack",
+        "bias.eq2",
+        "FX2.EQ6",
+        "FX2.EQ10",
+        "bias.peaveyeq2"
+      ],
+      "default_param_key": "param_0",
+      "observed_ranges": {
+        "bias.eq1": {
+          "param_key": "param_0",
+          "min": 0.6800000071525574,
+          "max": 1.0,
+          "default": 1.0
+        },
+        "bias.tonestack": {
+          "param_key": "param_0",
+          "min": 0.0,
+          "max": 0.01899999938905239,
+          "default": 0.0130000002682209
+        },
+        "bias.eq2": {
+          "param_key": "param_0",
+          "min": 1.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      }
+    },
+    {
+      "slot": 11,
+      "group": "Amp Secondary/Cab",
+      "role": "Cab Model / Speaker Selection",
+      "device_types": [
+        "Cabinet"
+      ],
+      "candidate_dsp_ids": [
+        "bias.cab2",
+        "BiasAmp2",
+        "FX2.MetalPackCab"
+      ],
+      "default_param_key": "param_0",
+      "observed_ranges": {
+        "bias.cab2": {
+          "param_key": "param_0",
+          "min": 0.0010000000474974513,
+          "max": 0.050999999046325684,
+          "default": 0.01499999966472387
+        },
+        "BiasAmp2": {
+          "param_key": "param_0",
+          "min": 0.0010000000474974513,
+          "max": 0.0430000014603138,
+          "default": 0.014000000432133675
+        },
+        "FX2.MetalPackCab": {
+          "param_key": "param_0",
+          "min": 0.003000000026077032,
+          "max": 0.003000000026077032,
+          "default": 0.003000000026077032
+        }
+      }
+    },
+    {
+      "slot": 12,
+      "group": "Amp Secondary/Cab",
+      "role": "Cab Mic Type & Position",
+      "device_types": [
+        "Cabinet"
+      ],
+      "candidate_dsp_ids": [
+        "bias.cab2",
+        "BiasAmp2",
+        "FX2.MetalPackCab"
+      ],
+      "default_param_key": "param_4",
+      "observed_ranges": {
+        "bias.cab2": {
+          "param_key": "param_4",
+          "min": 0.001000000047497451,
+          "max": 0.004000000189989805,
+          "default": 0.001000000047497451
+        },
+        "BiasAmp2": {
+          "param_key": "param_4",
+          "min": 0.0010000000474974513,
+          "max": 0.004000000189989805,
+          "default": 0.0010000000474974513
+        },
+        "FX2.MetalPackCab": {
+          "param_key": "param_4",
+          "min": 0.75,
+          "max": 0.75,
+          "default": 0.75
+        }
+      }
+    },
+    {
+      "slot": 13,
+      "group": "Amp Secondary/Cab",
+      "role": "Cab Mic Blend / Low-High Cut",
+      "device_types": [
+        "Cabinet"
+      ],
+      "candidate_dsp_ids": [
+        "bias.cab2",
+        "BiasAmp2",
+        "FX2.MetalPackCab"
+      ],
+      "default_param_key": "param_7",
+      "observed_ranges": {
+        "bias.cab2": {
+          "param_key": "param_7",
+          "min": 0.14844639599323273,
+          "max": 0.82024747133255,
+          "default": 0.7901011109352112
+        },
+        "BiasAmp2": {
+          "param_key": "param_7",
+          "min": 0.20000000298023224,
+          "max": 0.82024747133255,
+          "default": 0.6409515142440796
+        },
+        "FX2.MetalPackCab": {
+          "param_key": "param_7",
+          "min": 0.0,
+          "max": 0.0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "slot": 14,
+      "group": "Mod/Delay",
+      "role": "Modulation Rate / Speed",
+      "device_types": [
+        "Modulation"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.OrangePhaser",
+        "BiasModulation",
+        "FX2.CE1",
+        "FX2.ChorusStereo",
+        "FX2.Flanger",
+        "FX2.UniVibe",
+        "FX2.SmallClone",
+        "FX2.VoodooVibeJR"
+      ],
+      "default_param_key": "param_0",
+      "observed_ranges": {
+        "FX2.OrangePhaser": {
+          "param_key": "param_0",
+          "min": 0.07999999821186066,
+          "max": 1.0,
+          "default": 0.5799999833106995
+        },
+        "BiasModulation": {
+          "param_key": "param_0",
+          "min": 0.15000000596046448,
+          "max": 0.75,
+          "default": 0.3499999940395355
+        },
+        "FX2.CE1": {
+          "param_key": "param_0",
+          "min": 0.6000000238418579,
+          "max": 1.0,
+          "default": 0.6000000238418579
+        }
+      }
+    },
+    {
+      "slot": 15,
+      "group": "Mod/Delay",
+      "role": "Modulation Depth / Intensity",
+      "device_types": [
+        "Modulation"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.OrangePhaser",
+        "BiasModulation",
+        "FX2.CE1",
+        "FX2.ChorusStereo",
+        "FX2.Flanger",
+        "FX2.UniVibe",
+        "FX2.SmallClone",
+        "FX2.VoodooVibeJR"
+      ],
+      "default_param_key": "param_1",
+      "observed_ranges": {
+        "FX2.OrangePhaser": {
+          "param_key": "param_1",
+          "min": 0.0,
+          "max": 0.3799999952316284,
+          "default": 0.08000001311302185
+        },
+        "BiasModulation": {
+          "param_key": "param_1",
+          "min": 0.5699999928474426,
+          "max": 0.7599999904632568,
+          "default": 0.5699999928474426
+        },
+        "FX2.CE1": {
+          "param_key": "param_1",
+          "min": 0.37999996542930603,
+          "max": 1.0,
+          "default": 1
+        }
+      }
+    },
+    {
+      "slot": 16,
+      "group": "Mod/Delay",
+      "role": "Modulation Mix",
+      "device_types": [
+        "Modulation"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.OrangePhaser",
+        "BiasModulation",
+        "FX2.CE1",
+        "FX2.ChorusStereo",
+        "FX2.Flanger",
+        "FX2.UniVibe",
+        "FX2.SmallClone",
+        "FX2.VoodooVibeJR"
+      ],
+      "default_param_key": "param_2",
+      "observed_ranges": {
+        "BiasModulation": {
+          "param_key": "param_2",
+          "min": 0.25699999928474426,
+          "max": 0.949999988079071,
+          "default": 0.5200000405311584
+        },
+        "FX2.CE1": {
+          "param_key": "param_2",
+          "min": 0.5799999833106995,
+          "max": 1.0,
+          "default": 1
+        }
+      }
+    },
+    {
+      "slot": 17,
+      "group": "Mod/Delay",
+      "role": "Delay Time",
+      "device_types": [
+        "Delay"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.Delay",
+        "FX2.DelayDM3",
+        "BiasDelay",
+        "FX2.EchorecDelay",
+        "FX2.TimeModeler",
+        "FX2.PingPongDelay",
+        "FX2.DelayEchoTape",
+        "FX2.Echoplex"
+      ],
+      "default_param_key": "param_0",
+      "observed_ranges": {
+        "FX2.Delay": {
+          "param_key": "param_0",
+          "min": 0.3080000579357147,
+          "max": 0.6000000238418579,
+          "default": 0.5400000214576721
+        },
+        "FX2.DelayDM3": {
+          "param_key": "param_0",
+          "min": 0.3400000035762787,
+          "max": 0.75,
+          "default": 0.5799999833106995
+        },
+        "BiasDelay": {
+          "param_key": "param_0",
+          "min": 0.07000000774860382,
+          "max": 0.5984252095222473,
+          "default": 0.5984252095222473
+        }
+      }
+    },
+    {
+      "slot": 18,
+      "group": "Mod/Delay",
+      "role": "Delay Feedback",
+      "device_types": [
+        "Delay"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.Delay",
+        "FX2.DelayDM3",
+        "BiasDelay",
+        "FX2.EchorecDelay",
+        "FX2.TimeModeler",
+        "FX2.PingPongDelay",
+        "FX2.DelayEchoTape",
+        "FX2.Echoplex"
+      ],
+      "default_param_key": "param_1",
+      "observed_ranges": {
+        "FX2.Delay": {
+          "param_key": "param_1",
+          "min": 0.17000000178813934,
+          "max": 0.6000000238418579,
+          "default": 0.23000001907348633
+        },
+        "FX2.DelayDM3": {
+          "param_key": "param_1",
+          "min": 0.1899999976158142,
+          "max": 0.6000000238418579,
+          "default": 0.46000003814697266
+        },
+        "BiasDelay": {
+          "param_key": "param_1",
+          "min": 0.0,
+          "max": 0.7299999594688416,
+          "default": 0.5400000214576721
+        }
+      }
+    },
+    {
+      "slot": 19,
+      "group": "Mod/Delay",
+      "role": "Delay Mix",
+      "device_types": [
+        "Delay"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.Delay",
+        "FX2.DelayDM3",
+        "BiasDelay",
+        "FX2.EchorecDelay",
+        "FX2.TimeModeler",
+        "FX2.PingPongDelay",
+        "FX2.DelayEchoTape",
+        "FX2.Echoplex"
+      ],
+      "default_param_key": "param_2",
+      "observed_ranges": {
+        "FX2.Delay": {
+          "param_key": "param_2",
+          "min": 0.1900000274181366,
+          "max": 0.6000000238418579,
+          "default": 0.39000001549720764
+        },
+        "FX2.DelayDM3": {
+          "param_key": "param_2",
+          "min": 0.0,
+          "max": 0.6899999976158142,
+          "default": 0.2500000298023224
+        },
+        "BiasDelay": {
+          "param_key": "param_2",
+          "min": 0.019999999552965164,
+          "max": 0.8371999859809875,
+          "default": 0.699999988079071
+        }
+      }
+    },
+    {
+      "slot": 20,
+      "group": "Reverb/Gate",
+      "role": "Reverb Decay / Size",
+      "device_types": [
+        "Reverb"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.DigitalReverb",
+        "bias.reverb",
+        "FX2.63Spring",
+        "FX2.ReverbProRack",
+        "FX2.SpringReverbHD",
+        "FX2.AmbientReverb",
+        "FX2.DualSpring"
+      ],
+      "default_param_key": "param_0",
+      "observed_ranges": {
+        "FX2.DigitalReverb": {
+          "param_key": "param_0",
+          "min": 0.04999997839331627,
+          "max": 1.0,
+          "default": 0.5300000309944153
+        },
+        "bias.reverb": {
+          "param_key": "param_0",
+          "min": 0.0,
+          "max": 0.800000011920929,
+          "default": 0.800000011920929
+        },
+        "FX2.63Spring": {
+          "param_key": "param_0",
+          "min": 0.0,
+          "max": 0.7199999690055847,
+          "default": 0.4099999964237213
+        }
+      }
+    },
+    {
+      "slot": 21,
+      "group": "Reverb/Gate",
+      "role": "Reverb Tone / Damping",
+      "device_types": [
+        "Reverb"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.DigitalReverb",
+        "bias.reverb",
+        "FX2.63Spring",
+        "FX2.ReverbProRack",
+        "FX2.SpringReverbHD",
+        "FX2.AmbientReverb",
+        "FX2.DualSpring"
+      ],
+      "default_param_key": "param_1",
+      "observed_ranges": {
+        "FX2.DigitalReverb": {
+          "param_key": "param_1",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.6000000238418579
+        },
+        "bias.reverb": {
+          "param_key": "param_1",
+          "min": 0.0,
+          "max": 0.300000011920929,
+          "default": 0.300000011920929
+        },
+        "FX2.63Spring": {
+          "param_key": "param_1",
+          "min": 0.026999998837709427,
+          "max": 0.6000000238418579,
+          "default": 0.10000000149011612
+        }
+      }
+    },
+    {
+      "slot": 22,
+      "group": "Reverb/Gate",
+      "role": "Reverb Mix",
+      "device_types": [
+        "Reverb"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.DigitalReverb",
+        "bias.reverb",
+        "FX2.63Spring",
+        "FX2.ReverbProRack",
+        "FX2.SpringReverbHD",
+        "FX2.AmbientReverb",
+        "FX2.DualSpring"
+      ],
+      "default_param_key": "param_2",
+      "observed_ranges": {
+        "FX2.DigitalReverb": {
+          "param_key": "param_2",
+          "min": 0.0,
+          "max": 0.8799999952316284,
+          "default": 0.4000000059604645
+        },
+        "bias.reverb": {
+          "param_key": "param_2",
+          "min": 0.0,
+          "max": 0.5,
+          "default": 0.5
+        },
+        "FX2.63Spring": {
+          "param_key": "param_2",
+          "min": 0.2800000011920929,
+          "max": 0.6499999761581421,
+          "default": 0.4099999964237213
+        }
+      }
+    },
+    {
+      "slot": 23,
+      "group": "Reverb/Gate",
+      "role": "Noise Gate Threshold",
+      "device_types": [
+        "Noise Gate"
+      ],
+      "candidate_dsp_ids": [
+        "FX2.NoiseGate",
+        "FX2.ISPDecimator"
+      ],
+      "default_param_key": "param_0",
+      "observed_ranges": {
+        "FX2.NoiseGate": {
+          "param_key": "param_0",
+          "min": 0.0,
+          "max": 0.8799999952316284,
+          "default": 0.009999999776482582
+        },
+        "FX2.ISPDecimator": {
+          "param_key": "param_0",
+          "min": 0.30000001192092896,
+          "max": 0.7799999713897705,
+          "default": 0.30000001192092896
+        }
+      }
+    }
+  ]
+}

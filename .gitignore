@@ -1,6 +1,5 @@
 # Virtual environments / local tooling
-.venv/
-.venv_wsl/
+.venv*
 venv/
 env/
 ENV/

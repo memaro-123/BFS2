@@ -1,0 +1,231 @@
+================================================================================
+PROJECT BLUEPRINT (v6.0): AI GUITAR TONE MATCHER FOR BIAS FX 2
+Dual-Stream MERT (Top-K Retrieval & Regression) + Direct VST3 CMA-ES Optimization
+Locked 4-Amp + Representative FX Architecture & Streamlined Execution Roadmap
+================================================================================
+
+1. PROJECT GOAL & CORE CONCEPT
+--------------------------------------------------------------------------------
+- Objective: Feed any unsplit song (MP3/WAV) into a local Python pipeline and
+  automatically generate a ready-to-load BIAS FX 2 (.vstpreset) preset that replicates
+  the guitar tone, calibrated to your specific guitar and physical amp setup
+  using a style-matched calibration DI clip (no need to play the song).
+- Why This 2-Stage Architecture Wins:
+  * Zero Surrogate Drift & 75% Less Overhead: Instead of training 9 lossy neural
+    amp/pedal clones (Passes 1-3) that suffer from +/-1-2 dB EQ drift and gain-staging
+    mismatch, Stage 2 queries the ground-truth BIAS FX 2 C++ VST3 engine directly
+    via parallelized black-box optimization (CMA-ES).
+  * BIAS FX 2 presets are edited as .vstpreset containers whose preset_data
+    payload is JSON text: Python splices a rebuilt inner JSON into the template
+    container (fixing all five size fields) and readback-verifies every load
+    (.vststate/VC2! blobs are not the editing template).
+  * 2-Stage Hybrid Pipeline:
+    1) Stage 1 (Audio Transformer - Dual-Stream MERT): Processes Full Mix +
+       Mel-Band RoFormer Guitar Stem (trained with Supervised Contrastive Loss +
+       Multi-Task Heads) to predict riff-invariant Top-3 signal chains and
+       starting 24-slot knob settings (p0) in a single ~50 ms forward pass.
+    2) Stage 2 (Direct VST3 Black-Box Polishing & Export): Runs parallelized
+       CMA-ES (30-50 evaluations across CPU worker processes) directly against
+       the real BIAS FX 2_x64.vst3 plugin within clamped local trust regions
+       (+/-0.12 around p0) using a style-matched calibration DI clip and 1D
+       Wasserstein spectral transport + RMS envelope loss, then exports the
+       winning verified .vstpreset (or GlobalPresets data.json).
+
+
+2. HARDWARE & VERIFIED ENVIRONMENT
+--------------------------------------------------------------------------------
+- Execution Machine (Windows):
+  * CPU: Multi-core host running parallel headless BIAS FX 2 VST3 workers via
+    Spotify's `pedalboard` for dataset generation and Stage 2 CMA-ES polishing.
+  * Verified VST3 Path: C:\Program Files\Common Files\VST3\BIAS FX 2_x64.vst3
+  * Note: `m_pgeditor == nullptr.` printed to stderr is harmless (headless mode).
+  * GPU (8 GB NVIDIA GPU): Runs Mel-Band RoFormer stem separation (`audio-separator[gpu]`)
+    and Stage 1 Dual-Stream MERT-v1-95M / MERT-v1-330M training & inference (fp16).
+- Environment Setup Commands:
+  pip install --upgrade pip
+  pip install pedalboard numpy librosa soundfile audio-separator[gpu] transformers cma scipy tqdm
+  pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+
+
+3. LOCKED GEAR ROSTER (4 CORE AMPS + 1-2 PEDALS PER CATEGORY)
+--------------------------------------------------------------------------------
+To maximize classification/regression accuracy and keep rendering practical
+without sacrificing tonal coverage, the system is locked to 4 core amps and 1-2
+representative devices per FX category:
+
+A. Core Amps + Matched Cabinets (4 Core Models)
+   1. `clean_blackface`     -> American Clean / Fender Twin-style + 2x12 Open Cab
+   2. `crunch_lead800`      -> British Classic Rock / Marshall JCM800 + 4x12 Greenback
+   3. `highgain_treadplate` -> Modern High-Gain / Mesa Dual Rectifier + 4x12 V30
+   4. `metal_satan`         -> Extreme Modern Metal / Randall Satan + 4x12 Modern
+
+B. Drive / Distortion / Fuzz Pedals (5 Core Models)
+   * Overdrive (2):
+     1. `od_ts9`            -> Tube Screamer (mid-hump, bass-cut tightener for metal/rock)
+     2. `od_klon_bd`        -> Transparent / Blues Driver (warm edge-of-breakup boost)
+   * Distortion (2):
+     3. `dist_ds1`          -> Boss DS-1 (FX2.DsOne; formerly mislabeled ProCo RAT -- the RAT/Mouse model is not captured)
+     4. `dist_metal`        -> High-gain modern distortion pedal (for clean amp base)
+   * Fuzz (1):
+     5. `fuzz_muff`         -> Big Muff-style sustained octave/wall-of-sound fuzz
+
+C. Post-Amp / Dynamics / Spatial FX Blocks (8 Core Models)
+   * Dynamics & Tone Shaping (1 per category):
+     1. `gate_noise`        -> Noise Gate (essential for high-gain chugs)
+     2. `comp_studio`       -> Studio/Optical Compressor (clean/funk/lead sustain)
+     3. `eq_param`          -> 4-Band Parametric Post-EQ (renderer drives globalSettings EQ values 0..1, not the FX2.EQ4 module)
+   * Modulation (1):
+     4. `mod_chorus`        -> Stereo/Mono Analog Chorus
+   * Delay (2):
+     5. `delay_digital`     -> Clean Digital Delay
+     6. `delay_tape`        -> Warm Tape Echo (filtered repeats)
+   * Reverb (2):
+     7. `reverb_plate`      -> Tight Studio Plate Reverb
+     8. `reverb_hall`       -> Ambient Hall Reverb
+
+
+4. 24 CANONICAL CONTROL SLOTS & SIGNAL ORDER
+--------------------------------------------------------------------------------
+Every active device maps its parameters into a fixed 24-slot normalized vector
+[0.0, 1.0] in strict signal-chain order:
+  [Gate] -> [Comp] -> [Drive/Fuzz] -> [Amp + Cab] -> [Post-EQ] -> [Chorus] -> [Delay] -> [Reverb]
+
+  Slot 00 : Gate Threshold              Slot 12 : Amp Bright / Sag Switch (unresolved hypothesis)
+  Slot 01 : Comp Gain (LA2A p1)         Slot 13 : Cab Mic Position / Low-Cut (cab p7, verified symmetric)
+  Slot 02 : Drive / Fuzz Knob A         Slot 14 : Chorus Treble (p0)
+  Slot 03 : Drive / Fuzz Knob B         Slot 15 : Chorus Bass (p1)
+  Slot 04 : Drive / Fuzz Knob C         Slot 16 : Chorus Intensity (p2)
+  Slot 05 : Amp Gain / PreGain          Slot 17 : Delay Time (digital p0=ms/1000, bpm_sync OFF; tape echo_time NOT x1000)
+  Slot 06 : Amp Bass                    Slot 18 : Delay Feedback
+  Slot 07 : Amp Mid                     Slot 19 : Delay Mix
+  Slot 08 : Amp Treble                  Slot 20 : Reverb Decay / Size
+  Slot 09 : Amp Presence                Slot 21 : Reverb Tone / Damping
+  Slot 10 : Amp Master Volume           Slot 22 : Reverb Mix
+  Slot 11 : Amp Resonance / Depth (poweramp p6+p7 pair, hypothesis)  Slot 23 : Global Output Trim (fixed 0.5 at inference)
+Verified slot->pN maps: drive A/B/C = TS9 drive/tone/level->p0/p1/p2; Klon gain/treble/output->p0/p1/p2;
+DS-1 tone/output/gain->p1/p0/p2; DistortionX treble/mid/mid_freq->p0/p1/p2 (bass/vol/gain/boost at defaults);
+Muff volume/tone/sustain->p0/p1/p2. Chorus 14-16 = treble/bass/intensity->p0/p1/p2 (width p3, rate p4 unsampled).
+Delay 17-19 = digital time/feedback/level->p0/p1/p2 (p0=ms/1000 with bpm_sync forced OFF) or tape
+input_vol/sustain/vol->p0/p1/p2 (echo_time p3 NOT x1000: 0.50->264 ms). Reverb 20-22 = DigitalReverb
+reverb/tone/length or AmbientReverb mix/liveness/decay->p0/p1/p2. Slot 13 cab p7 is a symmetric axis
+(v == 1-v bit-identical audio, center != edges). Slot 12 mapping unresolved (renderer uses bias.preamp p22).
+
+
+5. STRICT MUSICAL PARAMETER BOUNDS (RANDOMIZATION RULES)
+--------------------------------------------------------------------------------
+All randomized training renders MUST sample active knobs uniformly (continuous
+random sampling, never fixed grids) within these musical bounds (preventing
+unusable static, silent renders, or mud). Because BIAS FX 2 renders full chains
+natively in C++, inter-stage voltage boosting and nonlinear saturation are
+captured with 100% physical fidelity automatically:
+
+- Pre-FX & Drive Pedals:
+  * Slot 00 (Gate Threshold) : [0.35, 0.70] when high-gain active; OFF for clean
+  * Slot 01 (Comp Gain, LA2A p1; p0 unmapped) : [0.20, 0.65] (used primarily on clean/crunch)
+  * Slot 02 (Drive/Fuzz Knob A)     :
+      - Standard standalone / clean-amp push : [0.25, 0.85]
+      - `od_ts9` boosting `highgain_treadplate` or `metal_satan` : [0.00, 0.25] (boost mode!)
+  * Slot 03 (Drive/Fuzz Knob B)     : [0.30, 0.80]
+  * Slot 04 (Drive/Fuzz Knob C)    : [0.45, 0.85]; boost mode [0.55, 0.95] when boosting high-gain amps
+
+- Amp Core & Secondary:
+  * Slot 05 (Amp Gain)       :
+      - `clean_blackface`     : [0.15, 0.55]
+      - `crunch_lead800`      : [0.35, 0.85]
+      - `highgain_treadplate` : [0.45, 0.85]
+      - `metal_satan`         : [0.40, 0.80]
+  * Slot 06 (Amp Bass)       : [0.25, 0.75] (cap at [0.25, 0.55] on `metal_satan` to prevent flub)
+  * Slot 07 (Amp Mid)        : [0.20, 0.80]
+  * Slot 08 (Amp Treble)     : [0.30, 0.80]
+  * Slot 09 (Amp Presence)   : [0.25, 0.80]
+  * Slot 10 (Amp Master)     : [0.40, 0.80]
+  * Slot 11 (Amp Resonance)  : [0.25, 0.75]
+  * Slot 12 (Bright / Sag)   : [0.0, 1.0] continuous sweep (bias.preamp p22)
+  * Slot 13 (Cab Mic / Cut)  : [0.0, 0.5] (cab p7 is symmetric: v == 1-v)
+
+- Post-FX (Modulation, Delay, Reverb):
+  * Slots 14-16 (Chorus)     : Treble [0.30, 0.70], Bass [0.30, 0.70], Intensity [0.15, 0.65]
+  * Slots 17-19 (Delay)      : Time [0.15, 0.65], Feedback [0.15, 0.55], Mix [0.10, 0.45]
+  * Slots 20-22 (Reverb)     : Decay [0.15, 0.65], Tone [0.30, 0.75], Mix [0.10, 0.45]
+  * Slot 23 (Output Trim)    : Fixed 0.50 at inference
+
+
+6. DATASET & STAGE 1 TRAINING PIPELINE (FULL-CHAIN ONLY)
+--------------------------------------------------------------------------------
+- Single-Stage Data Generation (Replaces Legacy Passes 1-4):
+  * Render ~20,000 full signal-chain 5.0s clips directly through BIAS FX 2 across
+    diverse dry DI riffs (palm-muted chugs, power chords, open strums, single-note
+    leads) sampled uniformly within Section 5 musical bounds.
+  * Mix rendered guitar tracks with backing stems (drums, bass, vocals) at
+    realistic guitar-to-mix SNRs (-3 dB to +6 dB) to form Stream A (Full Mix).
+  * Stem Separation (`audio-separator[gpu]` with Mel-Band RoFormer): Run full
+    RoFormer separation on a representative calibration subset (~2,500-3,000 mixes)
+    so Stage 1 learns true separation artifacts; augment remaining Stream B
+    training clips online per epoch with clean render + `-35 dB` to `-25 dB`
+    residual backing bleed.
+- Stage 1 Training (Dual-Stream MERT):
+  * Backbone: `m-a-p/MERT-v1-95M` (fp16, bottom ~70% frozen, top ~30% + multi-task
+    heads unfrozen; fits comfortably in 8 GB VRAM).
+  * Multi-Task Loss:
+    1) Cross-Entropy Loss on discrete device/rig IDs (amp, drive, mod, delay, reverb).
+    2) Masked Smooth L1 / Huber Loss on continuous 24-slot knob vector `p0`
+       (computed only over active slots for the ground-truth rig).
+    3) Supervised Contrastive Loss (InfoNCE) across positive pairs sharing the
+       exact same rig/knobs played on different DI riffs (enforces riff invariance).
+
+
+7. STAGE 2 INFERENCE: DIRECT VST3 CMA-ES POLISHING & EXPORT
+--------------------------------------------------------------------------------
+At inference, given any target song audio + your guitar's calibration DI bank:
+1. Stem Extraction & MERT Forward Pass (~1-2s):
+   - Extract guitar stem via Mel-Band RoFormer, run Dual-Stream MERT to obtain
+     Top-3 candidate signal chains and starting knob vectors `p0`.
+2. Style-Matched Calibration DI Selection:
+   - Store 4 short (5-8s) dry DI clips recorded on your own guitar/interface:
+     (1) palm-muted chugs, (2) power chords, (3) open strummed chords, (4) single-note
+     lead. Auto-select the clip matching the target stem's onset density and
+     spectral centroid.
+3. Parallel Direct-VST3 CMA-ES Optimization (~4-8s across 4 CPU workers):
+   - Spawn 4 persistent `pedalboard` worker processes with `BIAS FX 2_x64.vst3`
+     pre-loaded (avoiding cold plugin init overhead).
+   - For the Top-2 or Top-3 MERT candidate chains, optimize active continuous
+     knobs within a clamped trust region (`p0 +/- 0.12`, clipped to Section 5
+     musical bounds) over 35-50 CMA-ES evaluations.
+   - Objective Function (Alignment-Free):
+     * 1D Wasserstein / Sorted Spectral Frame Loss (matches global EQ & cab tilt).
+     * RMS Amplitude Envelope & Crest-Factor Loss (matches compression, gate,
+       and reverb/delay tail energy).
+4. Verification & `.vstpreset` Export:
+   - Select the candidate with the lowest ground-truth VST3 loss, readback-verify
+     the spliced `.vstpreset` binary container, and export to BIAS FX 2 user presets.
+
+
+================================================================================
+OPEN ISSUES & DEFERRED FEATURES (TRACKING LOG)
+================================================================================
+1. Unresolved BIAS FX 2 Parameter Mappings:
+   - Slot 11 (Amp Resonance / Depth): Currently hypothesized as poweramp p6+p7
+     pair; needs isolated sweep verification against BIAS FX 2 audio output.
+   - Slot 12 (Amp Bright / Sag Switch): Renderer currently writes `bias.preamp p22`;
+     needs verification that p22 maps to a real audible switch across all 4 core amps.
+2. Unsampled Secondary FX Parameters:
+   - `DistortionX` bass/vol/gain/boost remain at defaults (only treble/mid/mid_freq
+     mapped to Slots 02-04).
+   - `Chorus` width (p3) and rate (p4) are unsampled; if target songs feature fast
+     rotary/vibrato chorus, Stage 2 cannot adjust rate without exposing p4.
+3. VST3 State-Reload Latency Benchmark Needed:
+   - Need to benchmark `plugin.raw_state` reload speed per evaluation in `pedalboard`
+     to confirm exact wall-clock latency for 40 CMA-ES steps across 4 worker processes.
+4. Residual Riff-Mismatch on Extreme Playing Styles:
+   - Unusual tunings (e.g., Drop A vs. E Standard) or extreme legato phrasing can
+     still slightly bias low-end EQ optimization if trust-region clamping (+/-0.12)
+     is too wide.
+5. Time-Based FX Tempo & Phase Ambiguity:
+   - Global spectral distribution and RMS envelope losses capture reverb decay and
+     delay mix well, but cannot lock exact rhythmic delay subdivisions (e.g., dotted
+     eighth repeats) when `bpm_sync` is forced OFF.
+6. Optional Future Extensions (Deferred Post-v6.0):
+   - Modular DDSP / FiLM-GCN surrogates (only needed if porting inference to a
+     headless Linux/cloud server where BIAS FX 2 Windows VST3 cannot run).
+   - Active learning / user rating feedback loop for misclassified rigs.
+   - Standalone Windows GUI / packaged executable.

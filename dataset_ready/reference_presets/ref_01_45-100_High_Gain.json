@@ -1,0 +1,316 @@
+{
+   "bpm" : 120,
+   "category" : "",
+   "description" : "",
+   "name" : "45-100 High Gain",
+   "scenes" : {
+      "latestEditedSceneSlot" : 0,
+      "slot" : [
+         {
+            "edited" : false,
+            "iTonesPreset" : {
+               "Fxs" : [
+                  {
+                     "Fxs" : [
+                        {
+                           "Parameters" : [
+                              {
+                                 "index" : 0,
+                                 "value" : 0.0099999997764825821
+                              },
+                              {
+                                 "index" : 1,
+                                 "value" : 0.69999998807907104
+                              },
+                              {
+                                 "index" : 2,
+                                 "value" : 0.69999998807907104
+                              },
+                              {
+                                 "index" : 3,
+                                 "value" : 1
+                              }
+                           ],
+                           "active" : true,
+                           "uniqueid" : "6C125105-A637-4348-90FF-7CCBB16D5669"
+                        }
+                     ],
+                     "purpose" : "single"
+                  }
+               ]
+            },
+            "slotName" : "Untitled"
+         },
+         {
+            "edited" : false,
+            "iTonesPreset" : {
+               "Fxs" : [
+                  {
+                     "Fxs" : [
+                        {
+                           "Parameters" : [
+                              {
+                                 "index" : 0,
+                                 "value" : 0.0099999997764825821
+                              },
+                              {
+                                 "index" : 1,
+                                 "value" : 0.69999998807907104
+                              },
+                              {
+                                 "index" : 2,
+                                 "value" : 0.69999998807907104
+                              },
+                              {
+                                 "index" : 3,
+                                 "value" : 1
+                              }
+                           ],
+                           "active" : true,
+                           "uniqueid" : "6C125105-A637-4348-90FF-7CCBB16D5669"
+                        }
+                     ],
+                     "purpose" : "single"
+                  }
+               ]
+            },
+            "slotName" : "Untitled"
+         },
+         {
+            "edited" : false,
+            "iTonesPreset" : {
+               "Fxs" : [
+                  {
+                     "Fxs" : [
+                        {
+                           "Parameters" : [
+                              {
+                                 "index" : 0,
+                                 "value" : 0.0099999997764825821
+                              },
+                              {
+                                 "index" : 1,
+                                 "value" : 0.69999998807907104
+                              },
+                              {
+                                 "index" : 2,
+                                 "value" : 0.69999998807907104
+                              },
+                              {
+                                 "index" : 3,
+                                 "value" : 1
+                              }
+                           ],
+                           "active" : true,
+                           "uniqueid" : "6C125105-A637-4348-90FF-7CCBB16D5669"
+                        }
+                     ],
+                     "purpose" : "single"
+                  }
+               ]
+            },
+            "slotName" : "Untitled"
+         },
+         {
+            "edited" : false,
+            "iTonesPreset" : {
+               "Fxs" : [
+                  {
+                     "Fxs" : [
+                        {
+                           "Parameters" : [
+                              {
+                                 "index" : 0,
+                                 "value" : 0.0099999997764825821
+                              },
+                              {
+                                 "index" : 1,
+                                 "value" : 0.69999998807907104
+                              },
+                              {
+                                 "index" : 2,
+                                 "value" : 0.69999998807907104
+                              },
+                              {
+                                 "index" : 3,
+                                 "value" : 1
+                              }
+                           ],
+                           "active" : true,
+                           "uniqueid" : "6C125105-A637-4348-90FF-7CCBB16D5669"
+                        }
+                     ],
+                     "purpose" : "single"
+                  }
+               ]
+            },
+            "slotName" : "Untitled"
+         }
+      ]
+   },
+   "sigPath" : [
+      {
+         "ModulePresetName" : "",
+         "active" : true,
+         "dspId" : "FX2.NoiseGate",
+         "id" : "6C125105-A637-4348-90FF-7CCBB16D5669",
+         "param" : [
+            {
+               "id" : 0,
+               "value" : 0.0099999997764825821
+            },
+            {
+               "id" : 1,
+               "value" : 0.69999998807907104
+            },
+            {
+               "id" : 2,
+               "value" : 0.69999998807907104
+            },
+            {
+               "id" : 3,
+               "value" : 1
+            }
+         ],
+         "selected" : false
+      },
+      {
+         "AmpType" : "PackAmpHead",
+         "ModulePresetName" : "",
+         "active" : true,
+         "dspId" : "FX2.JTM45",
+         "id" : "6A1990EE-6E4E-4781-AFBE-8E8D51407EA6",
+         "param" : [
+            {
+               "id" : 0,
+               "value" : 0.5
+            },
+            {
+               "id" : 1,
+               "value" : 1
+            },
+            {
+               "id" : 2,
+               "value" : 1
+            },
+            {
+               "id" : 3,
+               "value" : 1
+            },
+            {
+               "id" : 4,
+               "value" : 1
+            },
+            {
+               "id" : 5,
+               "value" : 1
+            },
+            {
+               "id" : 6,
+               "value" : 0.96990740299224854
+            }
+         ],
+         "selected" : true
+      },
+      {
+         "AmpType" : "PackAmpCab",
+         "ModulePresetName" : "",
+         "active" : true,
+         "dspId" : "bias.cab2",
+         "id" : "6A1990EE-6E4E-4781-AFBE-8E8D51407EA6",
+         "param" : [
+            {
+               "id" : 0,
+               "value" : 0.046000000089406967
+            },
+            {
+               "id" : 1,
+               "value" : 1
+            },
+            {
+               "id" : 2,
+               "value" : 0.74500000476837158
+            },
+            {
+               "id" : 3,
+               "value" : 0
+            },
+            {
+               "id" : 4,
+               "value" : 0.0010000000474974513
+            },
+            {
+               "id" : 5,
+               "value" : 0.84500002861022949
+            },
+            {
+               "id" : 6,
+               "value" : 0
+            },
+            {
+               "id" : 7,
+               "value" : 0.49969813227653503
+            },
+            {
+               "id" : 8,
+               "value" : 0.53196483850479126
+            },
+            {
+               "id" : 9,
+               "value" : 0
+            },
+            {
+               "id" : 10,
+               "value" : 0
+            },
+            {
+               "id" : 11,
+               "value" : 0.75400000810623169
+            },
+            {
+               "id" : 12,
+               "value" : 0
+            },
+            {
+               "id" : 13,
+               "value" : 0.72564327716827393
+            },
+            {
+               "id" : 14,
+               "value" : 0.47313162684440613
+            },
+            {
+               "id" : 15,
+               "value" : 0.10000000149011612
+            }
+         ],
+         "selected" : false
+      },
+      {
+         "ModulePresetName" : "",
+         "active" : true,
+         "dspId" : "FX2.DigitalReverb",
+         "id" : "3EF89AF9-474D-4B7D-AC34-0FB3F4C91E1C",
+         "param" : [
+            {
+               "id" : 0,
+               "value" : 0.14953704178333282
+            },
+            {
+               "id" : 1,
+               "value" : 0.60000002384185791
+            },
+            {
+               "id" : 2,
+               "value" : 0.14953704178333282
+            },
+            {
+               "id" : 3,
+               "value" : 0.34999999403953552
+            }
+         ],
+         "selected" : false
+      }
+   ],
+   "version" : "1.8"
+}

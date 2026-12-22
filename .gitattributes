@@ -1,0 +1,10 @@
+* text=auto
+*.wav binary
+*.flac binary
+*.aif binary
+*.aiff binary
+*.ogg binary
+*.vstpreset binary
+*.vststate binary
+*.pt binary
+*.ckpt binary

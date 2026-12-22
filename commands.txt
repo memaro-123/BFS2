@@ -1,0 +1,1 @@
+cd "/mnt/c/Users/andre/ai slop" && ./.venv_win/Scripts/python.exe -m rendering.cli status

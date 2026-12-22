@@ -1,105 +1,121 @@
-# BFS2 — BIAS FX 2 AI Guitar Tone Matcher
+# AI Guitar Tone Matcher for BIAS FX 2
 
-Dual-Stream MERT (Top-K Retrieval & Regression) + Direct VST3 CMA-ES Optimization pipeline that takes any unsplit song and generates a ready-to-load BIAS FX 2 `.vstpreset` preset replicating the guitar tone.
+Two-stage tone-matching pipeline:
 
-## Project Status
+1. **Stage 1** — Dual-stream MERT audio transformer (top-k rig retrieval + 24-knob regression) trained on BIAS FX 2 renders.
+2. **Stage 2** — Direct BIAS FX 2 VST3 black-box optimization + `.vstpreset` export, driven by the render pipeline.
 
-| Stage | Status |
-|-------|--------|
-| Dataset generation (rendering via BIAS FX 2 VST3) | Complete — ~27,500 clips across 4 passes in `renders_v52/` |
-| Dataset validation (`dataset_ready/`) | Complete — 3,648 DI clips, 44.1kHz mono, no issues |
-| Stage 1: Dual-Stream MERT training | Greenfield — `training/` package added |
-| Stage 2: Direct VST3 CMA-ES polishing + `.vstpreset` export | Not started (Windows-only, requires BIAS FX 2) |
+This repository contains the **Stage 1 training pipeline** and the **Windows BIAS FX 2 render/data-generation pipeline**. It does **not** track large audio/datasets (see below).
 
-## Repo Layout
+Layout:
+- `rendering/` — preset builder + Pass 1–4 render pipeline, manifests, verification (`rendering.cli`).
+- `training/` — Stage 1 MERT training/eval (`training.train`, `training.eval`).
+- `scripts/` — dataset fetch/process/reamp/audit utilities.
+- `dataset_ready/` — committed: templates, amp states, latency, preset JSONs, reference presets, catalogs; **audio not committed**.
+- `renders_v52/` — rendered training clips + `manifest.jsonl` per shard; **not committed**.
 
+## Requirements
+- Windows 10/11 x64 for rendering (BIAS FX 2 VST3 + `pedalboard` are Windows-only). Training also works on Linux/WSL if dependencies are installed.
+- Python 3.12/3.13. Git.
+- BIAS FX 2 installed at `C:\Program Files\Common Files\VST3\BIAS FX 2_x64.vst3` (or update `VST` in `scripts/_pipeline_common.py`).
+- NVIDIA GPU + CUDA 12.4 recommended for training; CPU works but is slow.
+- Disk space for the datasets you clone yourself (see sizes below).
+
+## Setup
 ```
-ai slop/
-├── training/               # Stage 1 MERT training pipeline
-│   ├── __init__.py
-│   ├── config.py           # Hyperparameters (6 GB VRAM tuned)
-│   ├── data.py             # MERTDataset: manifest + dual-stream audio pairs
-│   ├── model.py            # DualStreamMERT: MERT-v1-95M + multi-task heads
-│   ├── loss.py             # MultiTaskLoss: CE + masked Huber + InfoNCE
-│   ├── train.py            # Training loop (fp16, grad accumulation, ckpt)
-│   └── eval.py             # Checkpoint evaluation on test split
-├── rendering/              # VST3 render pipeline (Windows, pedalboard)
-├── scripts/                # Batch re-amp / preset parsing scripts
-├── dataset_ready/          # Validated DI clips, backing tracks, manifests
-├── renders_v52/            # ~27,500 rendered wet clips (gitignored)
-├── .gitignore
-├── requirements.txt        # Training deps (torch, transformers, etc.)
-└── PRESET_FORMAT.md        # .vstpreset binary container format spec
-```
-
-## Training Setup (6 GB VRAM Laptop)
-
-### 1. Install dependencies
-
-```bash
-cd "/mnt/c/users/andre/ai slop"
+git clone <repo-url> ai-slop
+cd ai-slop
+py -3.13 -m venv .venv_win
+.venv_win\Scripts\activate
+python -m pip install --upgrade pip
+pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
 pip install -r requirements.txt
 ```
-
-`requirements.txt` installs: `torch`, `torchaudio`, `transformers`, `numpy`, `soundfile`, `tqdm`, `tensorboard`.
-
-> `pedalboard`, `librosa`, `cma`, `scipy`, `audio-separator[gpu]` are Windows-only / used by the rendering pipeline and are commented out in `requirements.txt`. Install them separately on the Windows box for Stage 2.
-
-### 2. Train Stage 1
-
-```bash
-python -m training.train \
-  --renders-dir renders_v52 \
-  --backing-dir dataset_ready/backing_tracks \
-  --epochs 20 \
-  --batch-size 1 \
-  --accum-steps 8 \
-  --device cuda \
-  --checkpoint-dir training/checkpoints
+Without CUDA:
 ```
+pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+```
+The existing `.venv_win` / `.venv_wsl` are local and intentionally not committed. Recreate or reuse your own environment.
 
-Key 6 GB VRAM settings (already in `training/config.py`):
-- Batch size 1 + gradient accumulation 8 → effective batch ~8
-- MERT-v1-95M, bottom ~70% frozen, top ~30% + heads trainable
-- fp16 mixed precision + gradient checkpointing
-- 5.0s clips @ 16 kHz (MERT native rate)
+## Dataset placement (copy manually; not pushed)
 
-### 3. Evaluate a checkpoint
+The repo intentionally leaves out large audio. Copy these from your existing project folder (e.g. `C:\Users\andre\ai slop`) into the clone, preserving relative paths. Do not commit them afterward — they are gitignored.
 
-```bash
+| Copy from | Paste into | Size | Needed for |
+|---|---|---|---|
+| `dataset_ready/di_clips` (`chugs/`, `chords/`, `lead/`, `synth_sweeps/`) | `dataset_ready/di_clips` | ~2.9 GB | Rendering / re-amp pipeline |
+| `dataset_ready/backing_tracks` | `dataset_ready/backing_tracks` | ~165 MB | Stage 1 mixed training streams (optional — training falls back to guitar-only if missing) |
+| `renders_v52` (`pass1`…`pass4` with shard `manifest.jsonl` + audio) | `renders_v52` | large | Stage 1 training/eval |
+| `dataset_ready/reamped` | `dataset_ready/reamped` | ~13 MB | Re-amped reference outputs (optional; regenerable) |
+| `dataset_ready/sanity_check` | `dataset_ready/sanity_check` | ~6.8 MB | Sanity renders (optional; regenerable) |
+| `raw_downloads` | `raw_downloads` | ~6.1 GB | Rebuilding dataset from source (optional) |
+| `manifests_backup_24wide` | `manifests_backup_24wide` | ~25 MB | Manifest backup (optional) |
+
+If you copy the whole `dataset_ready` or `renders_v52` folder, merge it into the clone; the large subfolders above are the ones to move.
+
+Already committed — do not copy:
+- `dataset_ready/templates_v52/` (amp `.vstpreset` templates)
+- `dataset_ready/reamp_presets/` (amp states, `latency.json`, preset JSONs)
+- `dataset_ready/reference_presets/`
+- `dataset_ready/bias_schema_catalog.json`
+- `dataset_ready/rig_config_template.json`
+- `dataset_ready/manifest.json`
+- `dataset_ready/test_*.wav`
+
+`renders_v52` must contain `pass1`…`pass4`, each with shard folders holding `manifest.jsonl` and the wet audio referenced by those manifests (relative to the shard dir).
+
+## Train Stage 1
+```
+python -m training.train --renders-dir renders_v52 --backing-dir dataset_ready/backing_tracks --epochs 20 --batch-size 1 --accum-steps 8 --device cuda --checkpoint-dir training/checkpoints
+```
+Outputs: `training/checkpoints/latest.pt` and `best.pt`, logs under `training/logs/`.
+
+Evaluate:
+```
 python -m training.eval --checkpoint training/checkpoints/best.pt --device cuda
 ```
 
-Acceptance gate: top-3 rig recall ≥ 85% and knob MAE ≤ 0.10 on the test split.
-
-### 4. Stage 2 (Windows machine)
-
-Stage 2 runs on the Windows execution machine with BIAS FX 2 VST3 at `C:\Program Files\Common Files\VST3\BIAS FX 2_x64.vst3`. Use the `rendering.cli`:
-
-```cmd
-.venv_win\Scripts\python.exe -m rendering.cli run-all --skip-gate1
+## Render / presets (Windows)
+Use the Windows venv:
 ```
+.venv_win\Scripts\python.exe -m rendering.cli prepare
+.venv_win\Scripts\python.exe -m rendering.cli gate1
+.venv_win\Scripts\python.exe -m rendering.cli shard --pass 1 --shard clean_blackface
+.venv_win\Scripts\python.exe -m rendering.cli run-all --jobs 4
+.venv_win\Scripts\python.exe -m rendering.cli status
+.venv_win\Scripts\python.exe -m rendering.cli verify
+```
+Writes to `renders_v52/` (ignored). `prepare` builds `dataset_ready/templates_v52/` from the committed `reamp_presets/states`.
 
-Then CMA-ES direct-VST3 polishing exports verified `.vstpreset` files to BIAS FX 2 user presets.
+Batch re-amp:
+```
+python scripts\08_windows_batch_reamp.py --sanity
+python scripts\08_windows_batch_reamp.py --full --workers 4
+```
+Writes `dataset_ready/reamped/{category}/{amp}/{clip}.wav` (ignored).
 
-## Key Hyperparameters (Stage 1)
+## Rebuilding the dataset (optional)
+1. `scripts/01_fetch_datasets.py` — download source datasets to `raw_downloads`.
+2. `scripts/02_process_di.py` — process DI clips into `dataset_ready/di_clips`.
+3. `scripts/03_process_backing.py` — process backing tracks into `dataset_ready/backing_tracks`.
+4. `scripts/04_generate_synth_di.py` — synthetic DI sweeps into `dataset_ready/di_clips/synth_sweeps`.
+5. `scripts/07_generate_reamp_presets.py` — reamp preset metadata/JSONs.
+6. `scripts/08_windows_batch_reamp.py` — re-amp DI clips through the four amps.
+7. `rendering.cli run-all` — Pass 1–4 training renders into `renders_v52`.
 
-| Hyperparameter | Value |
-|---|---|
-| Backbone | `m-a-p/MERT-v1-95M` |
-| Frozen backbone | ~70% bottom layers |
-| Precision | fp16 |
-| Batch size | 1 + accum 8 (effective ~8) |
-| LR (heads) | 1e-4 |
-| LR (backbone) | 1e-5 |
-| Optimizer | AdamW |
-| Weight decay | 0.01 |
-| Loss weights | CE=1.0, Reg=1.0, Contrastive=1.0 |
-| InfoNCE temperature | 0.07 |
-| Clip duration | 5.0s |
-| Sample rate | 16 kHz |
-| Train/val/test split | 80/10/10 |
+## What is tracked / not tracked
+Tracked: code, docs, `.gitignore`, `.gitattributes`, `requirements.txt`, small dataset metadata/templates/presets, test WAVs.
+Not tracked: `.venv*`, `__pycache__`, logs, `training/checkpoints`, `training/logs`, `dataset_ready/di_clips`, `backing_tracks`, `reamped`, `sanity_check`, `renders_v52`, `raw_downloads`, `manifests_backup_24wide`.
 
-## GitHub
+## Path note
+The main pipeline scripts (`scripts/_pipeline_common.py` and the `08_*`/`scripts` utilities) now resolve `BASE` relative to the repo root. Experimental `_probe*.py` files and `create_verify_presets.py`/`rendering/preset.py` still reference the original Windows path or BIAS FX GlobalPresets location — adjust if you move or rebuild them.
 
-This repo is mirrored at https://github.com/memaro-123/BFS2. The upstream repo was empty; this push seeds it with the Stage 1 training package.
+## Push
+```
+git init -b main
+git add .
+git status
+git commit -m "Initial commit"
+git remote add origin <repo-url>
+git push -u origin main
+```
