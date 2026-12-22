@@ -1,0 +1,11 @@
+numpy
+soundfile
+torch
+torchaudio
+transformers
+tqdm
+tensorboard
+librosa
+scipy
+requests
+pedalboard

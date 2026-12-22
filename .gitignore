@@ -1,0 +1,59 @@
+# Virtual environments / local tooling
+.venv/
+.venv_wsl/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Logs / runtime / temp
+*.log
+*.log.*
+LOG/
+STOP
+supervisor.pid
+supervisor.lock
+failed_files.log
+*.pid
+*.tmp
+*.partial
+.tmp_preset_*.vstpreset
+
+# Large datasets / renders (move manually; see README)
+dataset_ready/di_clips/
+dataset_ready/backing_tracks/
+dataset_ready/reamped/
+dataset_ready/sanity_check/
+dataset_ready/renders/
+dataset_ready/_sweep_tmp/
+dataset_ready/benchmark_tmp/
+renders_v52/
+raw_downloads/
+manifests_backup_24wide/
+
+# Model outputs / training artifacts
+training/checkpoints/
+training/logs/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
