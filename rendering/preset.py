@@ -238,19 +238,9 @@ class PresetBuilder:
                 set_param(amp_mod['param'], pid, float(slots[slot]))
                 expected['amp_panel'] = expected.get('amp_panel', {})
                 expected['amp_panel'][pid] = float(slots[slot])
-            # Slot 11: resonance/depth -> embedded poweramp pair (hypothesis).
-            block_id, pids = config.SLOT11_EMBEDDED
-            block = embedded_block(inner, block_id)
-            for pid in pids:
-                set_param(block['params'], pid, float(slots[11]))
-                expected['embedded'][(block_id, pid)] = float(slots[11])
-            # Slot 12: bright/sag binary -> embedded preamp (hypothesis).
-            block_id, pid = config.SLOT12_EMBEDDED
-            set_param(embedded_block(inner, block_id)['params'], pid, float(slots[12]))
-            expected['embedded'][(block_id, pid)] = float(slots[12])
-            # Slot 13: cab mic position -> cab sigPath param (hypothesis).
-            set_param(cab_mod['param'], config.SLOT13_CAB_PARAM, float(slots[13]))
-            expected['cab'] = {config.SLOT13_CAB_PARAM: float(slots[13])}
+            # Slot 13: cab mic position -> cab sigPath param (verified).
+            set_param(cab_mod['param'], config.SLOT_CAB_PARAM, float(slots[11]))
+            expected['cab'] = {config.SLOT_CAB_PARAM: float(slots[11])}
         return expected
 
     def _apply_global_eq(self, outer, enabled, values=None):
@@ -382,17 +372,17 @@ class PresetBuilder:
             insert_at += 1
         if rig.get('chorus'):
             dsp_id = config.ANALYTICAL['chorus_param'] if 'chorus_param' in config.ANALYTICAL else config.ANALYTICAL['mod_chorus']
-            overrides = {pid: float(slots[14 + i]) for i, pid in enumerate(config.CHORUS_PARAM_IDS)}
+            overrides = {pid: float(slots[12 + i]) for i, pid in enumerate(config.CHORUS_PARAM_IDS)}
             sigpath.append(self.catalog.module(dsp_id, overrides, active=True))
         if rig.get('delay'):
             dsp_id = config.ANALYTICAL[rig['delay']]
-            overrides = {pid: float(slots[17 + i]) for i, pid in enumerate(config.DELAY_PARAM_IDS)}
+            overrides = {pid: float(slots[15 + i]) for i, pid in enumerate(config.DELAY_PARAM_IDS)}
             delay_mod = self.catalog.module(dsp_id, overrides, active=True)
             self._force_bpm_sync_off(delay_mod)
             sigpath.append(delay_mod)
         if rig.get('reverb'):
             dsp_id = config.ANALYTICAL[rig['reverb']]
-            overrides = {pid: float(slots[20 + i]) for i, pid in enumerate(config.REVERB_PARAM_IDS)}
+            overrides = {pid: float(slots[18 + i]) for i, pid in enumerate(config.REVERB_PARAM_IDS)}
             sigpath.append(self.catalog.module(dsp_id, overrides, active=True))
 
         if rig.get('post_eq'):

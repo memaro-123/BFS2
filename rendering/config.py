@@ -80,17 +80,16 @@ BOUNDS = {
     8: (0.30, 0.80),
     9: (0.25, 0.75),
     10: (0.40, 0.75),
-    11: (0.30, 0.70),
-    13: (0.20, 0.80),
-    14: (0.15, 0.65),
-    15: (0.15, 0.60),
-    16: (0.10, 0.40),
-    17: (0.15, 0.75),
-    18: (0.10, 0.50),
-    19: (0.05, 0.35),
-    20: (0.15, 0.65),
-    21: (0.30, 0.75),
-    22: (0.05, 0.40),
+    11: (0.20, 0.80),
+    12: (0.15, 0.65),
+    13: (0.15, 0.60),
+    14: (0.10, 0.40),
+    15: (0.15, 0.75),
+    16: (0.10, 0.50),
+    17: (0.05, 0.35),
+    18: (0.15, 0.65),
+    19: (0.30, 0.75),
+    20: (0.05, 0.40),
 }
 AMP_GAIN_BOUNDS = {
     "clean_blackface": (0.15, 0.55),
@@ -116,9 +115,7 @@ EMBEDDED_AMP_PANEL = {
     "presence": ("bias.poweramp", 13),
     "master": ("bias.poweramp", 2),
 }
-SLOT11_EMBEDDED = ("bias.poweramp", (6, 7))
-SLOT12_EMBEDDED = ("bias.preamp", 22)
-# Slot 13: cab mic position -> cab sigPath param 7. VERIFIED by user export
+# Slot 11: cab mic position -> cab sigPath param 7. VERIFIED by user export
 # (presets 01/02/18 store exactly 0.1/0.9/0.1; presets 03/04 store the
 # script-era 0.75/0.5 despite a 0.1 ground reading -- flagged in
 # VERIFIED_MAPPINGS.md, p7 assignment itself is not in doubt)
@@ -127,7 +124,7 @@ SLOT12_EMBEDDED = ("bias.preamp", 22)
 # bit-identical audio, center != edges. Former guess p9 (mic distance-ish,
 # continuous) is a different param - do not revert. Embedded bias.cab2 copies
 # are ignored by the loader; sigPath cab params govern audio.
-SLOT13_CAB_PARAM = 7
+SLOT_CAB_PARAM = 7
 DRIVE_PARAM_IDS = (0, 1, 2)
 CHORUS_PARAM_IDS = (0, 1, 2)
 DELAY_PARAM_IDS = (0, 1, 2)

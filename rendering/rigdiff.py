@@ -29,7 +29,7 @@ def expected_paths(pair_id):
     if pair_id == "gain":
         return {"sigPath:AmpHead.param[0]", "embedded:bias.preamp.params[13]"}
     if pair_id == "cabmic":
-        return {f"sigPath:AmpCab.param[{config.SLOT13_CAB_PARAM}]"}
+        return {f"sigPath:AmpCab.param[{config.SLOT_CAB_PARAM}]"}
     return set()
 
 

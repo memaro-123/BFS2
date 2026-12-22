@@ -9,8 +9,8 @@ def rng_for(seed, pass_id, shard_key, index):
 
 
 def empty_slots():
-    slots = [0.0] * 24
-    slots[23] = config.SLOT23_VALUE
+    slots = [0.0] * 22
+    slots[21] = config.SLOT23_VALUE
     return slots
 
 
@@ -27,9 +27,8 @@ def _amp_bounds(amp, slot):
 
 
 def sample_amp_slots(rng, amp, slots):
-    for slot in (5, 6, 7, 8, 9, 10, 11, 13):
+    for slot in (5, 6, 7, 8, 9, 10, 11):
         slots[slot] = _u(rng, _amp_bounds(amp, slot))
-    slots[12] = float(rng.choice([0, 1]))
     return slots
 
 
@@ -120,19 +119,19 @@ def pass4_spec(rng, amp, pools):
 
     if rng.random() < tpl["chorus"]:
         rig["chorus"] = "mod_chorus"
-        for slot in (14, 15, 16):
+        for slot in (12, 13, 14):
             slots[slot] = _u(rng, config.BOUNDS[slot])
     if rng.random() < tpl["delay"]:
         rig["delay"] = rng.choice(["delay_digital", "delay_tape"])
-        for slot in (17, 18, 19):
+        for slot in (15, 16, 17):
             slots[slot] = _u(rng, config.BOUNDS[slot])
         if amp in config.HIGHGAIN_AMPS:
-            slots[19] = min(slots[19], config.DELAY_MIX_CAP_HIGHGAIN)
+            slots[17] = min(slots[17], config.DELAY_MIX_CAP_HIGHGAIN)
     if rng.random() < tpl["reverb"]:
         rig["reverb"] = rng.choice(["reverb_plate", "reverb_hall"])
-        for slot in (20, 21, 22):
+        for slot in (18, 19, 20):
             slots[slot] = _u(rng, config.BOUNDS[slot])
         if amp in config.HIGHGAIN_AMPS:
-            slots[22] = min(slots[22], config.REVERB_MIX_CAP_HIGHGAIN)
+            slots[20] = min(slots[20], config.REVERB_MIX_CAP_HIGHGAIN)
 
     return {"di_category": cat, "di_rel": rel, "slots": slots, "rig_ids": rig, "aux": aux}

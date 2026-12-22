@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, '/mnt/c/Users/andre/ai slop')
 from rendering import config
 from rendering.preset import Catalog, PresetBuilder, pg_dumps, split_preset, get_inner, set_inner, build_preset, embedded_block, export_global_preset_bank
-from rendering.config import AMP_PANEL_PARAMS, SLOT11_EMBEDDED, SLOT12_EMBEDDED, SLOT13_CAB_PARAM, DRIVE_PARAM_IDS, CHORUS_PARAM_IDS, DELAY_PARAM_IDS, REVERB_PARAM_IDS, COMP_PARAM_ID, GATE_PARAM_ID
+from rendering.config import AMP_PANEL_PARAMS, SLOT_CAB_PARAM, DRIVE_PARAM_IDS, CHORUS_PARAM_IDS, DELAY_PARAM_IDS, REVERB_PARAM_IDS, COMP_PARAM_ID, GATE_PARAM_ID
 from rendering import audio as audio_mod
 
 # ---- Configuration ----
@@ -62,38 +62,33 @@ def build_verification_presets():
     # ============================================================
     # '67 Blackface V2 only has 6 knobs: Gain, Bass, Mid, Treble, Presence, Master
     # We'll set them to distinct values: 0.10, 0.25, 0.50, 0.75, 0.90, 0.50
-    amp_slots = [0.0]*24
+    amp_slots = [0.0]*22
     amp_slots[5] = 0.10   # Gain (slot 5 -> panel param 0)
     amp_slots[6] = 0.25   # Bass (slot 6 -> panel param 1)
     amp_slots[7] = 0.50   # Mid (slot 7 -> panel param 2)
     amp_slots[8] = 0.75   # Treble (slot 8 -> panel param 3)
     amp_slots[9] = 0.90   # Presence (slot 9 -> panel param 4)
     amp_slots[10] = 0.50  # Master (slot 10 -> panel param 5)
-    # Embedded: slot 11 (resonance/depth) -> 0.25, slot 12 (bright/sag) -> 1.0, slot 13 (cab mic) -> 0.10
-    amp_slots[11] = 0.25
-    amp_slots[12] = 1.0
-    amp_slots[13] = 0.10
+    amp_slots[11] = 0.10  # Cab Mic (new slot 11)
     
     spec = {
         'rig_ids': {'amp': 'clean_blackface'},
         'slots': amp_slots
     }
     preset_bytes, expected, sig = builder.build(1, spec)
-    presets.append(("01_Clean_Blackface_Amp_Cab", preset_bytes, expected, spec, "clean_blackface amp + matched cab (6 knobs + embedded)"))
+    presets.append(("01_Clean_Blackface_Amp_Cab", preset_bytes, expected, spec, "clean_blackface amp + matched cab (6 knobs + cab mic)"))
     
     # ============================================================
     # PRESET 2: Crunch Lead800 Amp + Cab
     # ============================================================
-    amp_slots2 = [0.0]*24
+    amp_slots2 = [0.0]*22
     amp_slots2[5] = 0.25  # Gain
     amp_slots2[6] = 0.50  # Bass
     amp_slots2[7] = 0.75  # Mid
     amp_slots2[8] = 0.10  # Treble
     amp_slots2[9] = 0.90  # Presence
     amp_slots2[10] = 0.50 # Master
-    amp_slots2[11] = 0.75
-    amp_slots2[12] = 0.0
-    amp_slots2[13] = 0.90
+    amp_slots2[11] = 0.90 # Cab Mic (new slot 11)
     
     spec = {
         'rig_ids': {'amp': 'crunch_lead800'},
@@ -105,16 +100,14 @@ def build_verification_presets():
     # ============================================================
     # PRESET 3: High Gain Treadplate Amp + Cab
     # ============================================================
-    amp_slots3 = [0.0]*24
+    amp_slots3 = [0.0]*22
     amp_slots3[5] = 0.90  # Gain
     amp_slots3[6] = 0.10  # Bass
     amp_slots3[7] = 0.25  # Mid
     amp_slots3[8] = 0.50  # Treble
     amp_slots3[9] = 0.75  # Presence
     amp_slots3[10] = 0.50 # Master
-    amp_slots3[11] = 0.50
-    amp_slots3[12] = 1.0
-    amp_slots3[13] = 0.75
+    amp_slots3[11] = 0.75 # Cab Mic (new slot 11)
     
     spec = {
         'rig_ids': {'amp': 'highgain_treadplate'},
@@ -126,16 +119,14 @@ def build_verification_presets():
     # ============================================================
     # PRESET 4: Metal Satan Amp + Cab
     # ============================================================
-    amp_slots4 = [0.0]*24
+    amp_slots4 = [0.0]*22
     amp_slots4[5] = 0.75  # Gain
     amp_slots4[6] = 0.90  # Bass
     amp_slots4[7] = 0.10  # Mid
     amp_slots4[8] = 0.25  # Treble
     amp_slots4[9] = 0.50  # Presence
     amp_slots4[10] = 0.50 # Master
-    amp_slots4[11] = 0.10
-    amp_slots4[12] = 0.0
-    amp_slots4[13] = 0.50
+    amp_slots4[11] = 0.50 # Cab Mic (new slot 11)
     
     spec = {
         'rig_ids': {'amp': 'metal_satan'},
@@ -147,7 +138,7 @@ def build_verification_presets():
     # ============================================================
     # PRESET 5: OD TS9 (Tube Screamer) - 3 params: Gain, Tone, Level
     # ============================================================
-    pedal_slots = [0.0]*24
+    pedal_slots = [0.0]*22
     pedal_slots[2] = 0.10  # Drive Gain
     pedal_slots[3] = 0.25  # Drive Tone
     pedal_slots[4] = 0.50  # Drive Level
@@ -162,7 +153,7 @@ def build_verification_presets():
     # ============================================================
     # PRESET 6: OD Klon BD (Klon Centaur) - 3 params
     # ============================================================
-    pedal_slots2 = [0.0]*24
+    pedal_slots2 = [0.0]*22
     pedal_slots2[2] = 0.50
     pedal_slots2[3] = 0.75
     pedal_slots2[4] = 0.90
@@ -177,7 +168,7 @@ def build_verification_presets():
     # ============================================================
     # PRESET 7: Dist RAT (ProCo Rat) - 3 params
     # ============================================================
-    pedal_slots3 = [0.0]*24
+    pedal_slots3 = [0.0]*22
     pedal_slots3[2] = 0.90
     pedal_slots3[3] = 0.50
     pedal_slots3[4] = 0.25
@@ -192,7 +183,7 @@ def build_verification_presets():
     # ============================================================
     # PRESET 8: Dist Metal (DistortionX) - 3 params
     # ============================================================
-    pedal_slots4 = [0.0]*24
+    pedal_slots4 = [0.0]*22
     pedal_slots4[2] = 0.25
     pedal_slots4[3] = 0.90
     pedal_slots4[4] = 0.75
@@ -207,7 +198,7 @@ def build_verification_presets():
     # ============================================================
     # PRESET 9: Fuzz Muff (Big Muff) - 3 params
     # ============================================================
-    pedal_slots5 = [0.0]*24
+    pedal_slots5 = [0.0]*22
     pedal_slots5[2] = 0.75
     pedal_slots5[3] = 0.10
     pedal_slots5[4] = 0.50
@@ -222,7 +213,7 @@ def build_verification_presets():
     # ============================================================
     # PRESET 10: Noise Gate - 1 param (Threshold)
     # ============================================================
-    gate_slots = [0.0]*24
+    gate_slots = [0.0]*22
     gate_slots[0] = 0.75  # Gate Threshold
     
     spec = {
@@ -236,7 +227,7 @@ def build_verification_presets():
     # ============================================================
     # PRESET 11: Studio Compressor - 1 param (Sustain)
     # ============================================================
-    comp_slots = [0.0]*24
+    comp_slots = [0.0]*22
     comp_slots[1] = 0.25  # Comp Sustain
     
     spec = {
@@ -250,7 +241,7 @@ def build_verification_presets():
     # ============================================================
     # PRESET 12: Parametric EQ - 4 params (4-band EQ)
     # ============================================================
-    eq_slots = [0.0]*24
+    eq_slots = [0.0]*22
     eq_values = [0.10, 0.50, 0.90, 0.25]  # Low, Low-Mid, High-Mid, High
     
     spec = {
@@ -264,10 +255,10 @@ def build_verification_presets():
     # ============================================================
     # PRESET 13: Chorus - 3 params (Rate, Depth, Mix)
     # ============================================================
-    chorus_slots = [0.0]*24
-    chorus_slots[14] = 0.10  # Rate
-    chorus_slots[15] = 0.50  # Depth
-    chorus_slots[16] = 0.90  # Mix
+    chorus_slots = [0.0]*22
+    chorus_slots[12] = 0.10  # Rate
+    chorus_slots[13] = 0.50  # Depth
+    chorus_slots[14] = 0.90  # Mix
     
     spec = {
         'rig_ids': {'block': 'mod_chorus'},
@@ -280,10 +271,10 @@ def build_verification_presets():
     # ============================================================
     # PRESET 14: Digital Delay - 3 params (Time, Feedback, Mix)
     # ============================================================
-    delay_slots = [0.0]*24
-    delay_slots[17] = 0.25  # Time
-    delay_slots[18] = 0.75  # Feedback
-    delay_slots[19] = 0.50  # Mix
+    delay_slots = [0.0]*22
+    delay_slots[15] = 0.25  # Time
+    delay_slots[16] = 0.75  # Feedback
+    delay_slots[17] = 0.50  # Mix
     
     spec = {
         'rig_ids': {'block': 'delay_digital'},
@@ -296,10 +287,10 @@ def build_verification_presets():
     # ============================================================
     # PRESET 15: Tape Echo - 3 params
     # ============================================================
-    delay_slots2 = [0.0]*24
-    delay_slots2[17] = 0.90  # Time
-    delay_slots2[18] = 0.25  # Feedback
-    delay_slots2[19] = 0.10  # Mix
+    delay_slots2 = [0.0]*22
+    delay_slots2[15] = 0.90  # Time
+    delay_slots2[16] = 0.25  # Feedback
+    delay_slots2[17] = 0.10  # Mix
     
     spec = {
         'rig_ids': {'block': 'delay_tape'},
@@ -312,10 +303,10 @@ def build_verification_presets():
     # ============================================================
     # PRESET 16: Plate Reverb - 3 params (Decay, Tone, Mix)
     # ============================================================
-    reverb_slots = [0.0]*24
-    reverb_slots[20] = 0.50  # Decay
-    reverb_slots[21] = 0.10  # Tone/Damping
-    reverb_slots[22] = 0.75  # Mix
+    reverb_slots = [0.0]*22
+    reverb_slots[18] = 0.50  # Decay
+    reverb_slots[19] = 0.10  # Tone/Damping
+    reverb_slots[20] = 0.75  # Mix
     
     spec = {
         'rig_ids': {'block': 'reverb_plate'},
@@ -328,10 +319,10 @@ def build_verification_presets():
     # ============================================================
     # PRESET 17: Hall Reverb - 3 params
     # ============================================================
-    reverb_slots2 = [0.0]*24
-    reverb_slots2[20] = 0.90  # Decay
-    reverb_slots2[21] = 0.75  # Tone/Damping
-    reverb_slots2[22] = 0.25  # Mix
+    reverb_slots2 = [0.0]*22
+    reverb_slots2[18] = 0.90  # Decay
+    reverb_slots2[19] = 0.75  # Tone/Damping
+    reverb_slots2[20] = 0.25  # Mix
     
     spec = {
         'rig_ids': {'block': 'reverb_hall'},
@@ -344,7 +335,7 @@ def build_verification_presets():
     # ============================================================
     # PRESET 18: Full Chain - Clean Blackface with all FX
     # ============================================================
-    full_slots = [0.0]*24
+    full_slots = [0.0]*22
     # Gate
     full_slots[0] = 0.50
     # Comp
@@ -360,22 +351,20 @@ def build_verification_presets():
     full_slots[8] = 0.10  # Treble
     full_slots[9] = 0.90  # Presence
     full_slots[10] = 0.50 # Master
-    full_slots[11] = 0.25 # Resonance
-    full_slots[12] = 1.0  # Bright/Sag
-    full_slots[13] = 0.10 # Cab Mic
+    full_slots[11] = 0.10 # Cab Mic (new slot 11)
     # Post EQ
-    full_slots[14] = 0.0  # Chorus Rate (not used)
-    full_slots[15] = 0.0  # Chorus Depth
-    full_slots[16] = 0.0  # Chorus Mix
+    full_slots[12] = 0.0  # Chorus Rate (not used)
+    full_slots[13] = 0.0  # Chorus Depth
+    full_slots[14] = 0.0  # Chorus Mix
     # Delay (Digital)
-    full_slots[17] = 0.50  # Time
-    full_slots[18] = 0.25  # Feedback
-    full_slots[19] = 0.75  # Mix
+    full_slots[15] = 0.50  # Time
+    full_slots[16] = 0.25  # Feedback
+    full_slots[17] = 0.75  # Mix
     # Reverb (Hall)
-    full_slots[20] = 0.75  # Decay
-    full_slots[21] = 0.50  # Tone
-    full_slots[22] = 0.25  # Mix
-    full_slots[23] = 0.50  # Global Trim
+    full_slots[18] = 0.75  # Decay
+    full_slots[19] = 0.50  # Tone
+    full_slots[20] = 0.25  # Mix
+    full_slots[21] = 0.50  # Global Trim
     
     spec = {
         'rig_ids': {
@@ -397,7 +386,7 @@ def build_verification_presets():
     # ============================================================
     # PRESET 19: Full Chain - High Gain Treadplate
     # ============================================================
-    full_slots2 = [0.0]*24
+    full_slots2 = [0.0]*22
     full_slots2[0] = 0.90  # Gate
     full_slots2[1] = 0.0   # Comp (off)
     full_slots2[2] = 0.10  # Drive (TS9 boost)
@@ -409,16 +398,14 @@ def build_verification_presets():
     full_slots2[8] = 0.75  # Treble
     full_slots2[9] = 0.25  # Presence
     full_slots2[10] = 0.50 # Master
-    full_slots2[11] = 0.75
-    full_slots2[12] = 0.0
-    full_slots2[13] = 0.90
-    full_slots2[17] = 0.25  # Delay Time
-    full_slots2[18] = 0.50  # Delay Feedback
-    full_slots2[19] = 0.10  # Delay Mix
-    full_slots2[20] = 0.50  # Reverb Decay
-    full_slots2[21] = 0.75  # Reverb Tone
-    full_slots2[22] = 0.25  # Reverb Mix
-    full_slots2[23] = 0.50
+    full_slots2[11] = 0.90 # Cab Mic (new slot 11)
+    full_slots2[15] = 0.25  # Delay Time
+    full_slots2[16] = 0.50  # Delay Feedback
+    full_slots2[17] = 0.10  # Delay Mix
+    full_slots2[18] = 0.50  # Reverb Decay
+    full_slots2[19] = 0.75  # Reverb Tone
+    full_slots2[20] = 0.25  # Reverb Mix
+    full_slots2[21] = 0.50
     
     spec = {
         'rig_ids': {
@@ -440,7 +427,7 @@ def build_verification_presets():
     # ============================================================
     # PRESET 20: Full Chain - Metal Satan
     # ============================================================
-    full_slots3 = [0.0]*24
+    full_slots3 = [0.0]*22
     full_slots3[0] = 0.95  # Gate
     full_slots3[1] = 0.0
     full_slots3[2] = 0.25  # TS9 boost mode (low gain)
@@ -452,16 +439,14 @@ def build_verification_presets():
     full_slots3[8] = 0.90  # Treble
     full_slots3[9] = 0.25  # Presence
     full_slots3[10] = 0.50 # Master
-    full_slots3[11] = 0.25
-    full_slots3[12] = 1.0
-    full_slots3[13] = 0.75
-    full_slots3[17] = 0.10  # Delay Time
-    full_slots3[18] = 0.25  # Delay Feedback
-    full_slots3[19] = 0.05  # Delay Mix (capped for high-gain)
-    full_slots3[20] = 0.25  # Reverb Decay
-    full_slots3[21] = 0.50  # Reverb Tone
-    full_slots3[22] = 0.10  # Reverb Mix (capped)
-    full_slots3[23] = 0.50
+    full_slots3[11] = 0.75 # Cab Mic (new slot 11)
+    full_slots3[15] = 0.10  # Delay Time
+    full_slots3[16] = 0.25  # Delay Feedback
+    full_slots3[17] = 0.05  # Delay Mix (capped for high-gain)
+    full_slots3[18] = 0.25  # Reverb Decay
+    full_slots3[19] = 0.50  # Reverb Tone
+    full_slots3[20] = 0.10  # Reverb Mix (capped)
+    full_slots3[21] = 0.50
     
     spec = {
         'rig_ids': {
@@ -569,10 +554,8 @@ def print_verification_table(presets):
                     val = slots[5 + pid]
                     knob_name = amp_knob_labels[pid]
                     ui_vals.append(f"{knob_name}={val:.2f}")
-            # Embedded: Resonance, Bright/Sag, Cab Mic
-            ui_vals.append(f"Res={slots[11]:.2f}")
-            ui_vals.append(f"Bright={'ON' if slots[12]>0.5 else 'OFF'}")
-            ui_vals.append(f"Mic={slots[13]:.2f}")
+            # Cab Mic
+            ui_vals.append(f"Mic={slots[11]:.2f}")
         
         if 'pedal' in rig or rig.get('drive'):
             for pid in range(3):
@@ -617,8 +600,7 @@ def print_verification_table(presets):
     print("-"*120)
     print(f"Total: {len(presets)} presets in bank '{BANK_NAME}'")
     print("\nNOTE: '67 Blackface V2 (clean_blackface) only shows 6 front-panel knobs.")
-    print("      Resonance, Bright/Sag, Cab Mic are embedded parameters (not visible on UI).")
-    print("      Use BIAS FX 2 'Edit' view to see all parameters including embedded ones.")
+    print("      Cab Mic is an embedded parameter (not visible on UI).")
 
 if __name__ == "__main__":
     print("Building verification presets...")
