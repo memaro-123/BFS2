@@ -51,8 +51,7 @@ SLOT_TO_COMPONENT: Dict[int, str] = {
     10: "amp",
     # Slot 11 is the cab mic position (old slot 13 after dropping 11/12).
     11: "amp",
-    # Old slots 14-23 were compacted by two: chorus 12-14, delay 15-17,
-    # reverb 18-20, fixed output trim 21.
+
     12: "chorus",
     13: "chorus",
     14: "chorus",
@@ -62,7 +61,7 @@ SLOT_TO_COMPONENT: Dict[int, str] = {
     18: "reverb",
     19: "reverb",
     20: "reverb",
-    # Slot 21 (output trim) is fixed 0.5 at inference -> not trained
+
 }
 
 COMPONENT_SLOTS: Dict[str, List[int]] = {}
@@ -108,11 +107,11 @@ def normalize_rig_ids_for_labels(rig_ids: Dict[str, object]) -> Dict[str, object
 
 
 def rig_ids_to_active_mask(rig_ids: Dict[str, object]) -> np.ndarray:
-    """Build a length-22 mask of trainable slots from ``rig_ids``.
+    """Build a length-22 bool mask of trainable slots from ``rig_ids``.
 
     A slot is active (trainable) if its component appears in ``rig_ids`` with
-    a truthy / non-None value. Handles ``pedal`` -> ``drive`` and ``mod`` ->
-    ``chorus`` aliases. Slot 21 (fixed output trim) is always masked.
+    a truthy / non-None value. Slot 21 (fixed output trim) is always masked.
+
     """
     mask = np.zeros(train_config.NUM_SLOTS, dtype=np.float32)
     active_components = set()
@@ -493,8 +492,8 @@ class MERTDataset(Dataset):
         audio_a: (T,) float32  -- Stream A full mix
         audio_b: (T,) float32  -- Stream B guitar stem proxy
         rig_labels: dict[str, Tensor]  -- class indices per rig head
-        slots: (24,) float32  -- target knob vector
-        active_mask: (24,) float32  -- 1.0 for trainable slots
+        slots: (22,) float32  -- target knob vector
+        active_mask: (22,) float32  -- 1.0 for trainable slots
     """
 
     def __init__(

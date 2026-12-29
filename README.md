@@ -2,7 +2,7 @@
 
 Two-stage tone-matching pipeline:
 
-1. **Stage 1** — Dual-stream MERT audio transformer (top-k rig retrieval + 24-knob regression) trained on BIAS FX 2 renders.
+1. **Stage 1** — Dual-stream MERT audio transformer (top-k rig retrieval + 22-knob regression) trained on BIAS FX 2 renders.
 2. **Stage 2** — Direct BIAS FX 2 VST3 black-box optimization + `.vstpreset` export, driven by the render pipeline.
 
 This repository contains the **Stage 1 training pipeline** and the **Windows BIAS FX 2 render/data-generation pipeline**. It does **not** track large audio/datasets (see below).

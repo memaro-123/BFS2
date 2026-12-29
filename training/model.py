@@ -140,7 +140,7 @@ class DualStreamMERT(nn.Module):
             "delay": self.delay_head(combined),
             "reverb": self.reverb_head(combined),
         }
-        slots = self.slot_head(combined)  # (B, 24), sigmoided [0,1]
+        slots = self.slot_head(combined)  # (B, 22), sigmoided [0,1]
 
         out = {"logits": logits, "slots": slots}
         if return_embeddings:

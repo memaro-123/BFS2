@@ -68,7 +68,7 @@ class MultiTaskLoss(nn.Module):
     def slot_loss(self, pred_slots: torch.Tensor, target_slots: torch.Tensor, active_mask: torch.Tensor) -> torch.Tensor:
         """Masked Huber loss over active slots only."""
         loss = F.huber_loss(pred_slots, target_slots, delta=self.huber_delta, reduction="none")
-        # loss: (B, 24); mask: (B, 24)
+        # loss: (B, 22); mask: (B, 22)
         masked = loss * active_mask
         denom = active_mask.sum().clamp(min=1.0)
         return masked.sum() / denom

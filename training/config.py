@@ -28,6 +28,7 @@ CLIP_SAMPLES = int(SAMPLE_RATE * CLIP_SECONDS)  # 80000
 NUM_SLOTS = 22
 OUTPUT_TRIM_SLOT = 21            # fixed 0.5 at inference -> not trained
 SLOT23_VALUE = 0.5               # renamed legacy name; value of slot 21
+SLOT21_VALUE = 0.5
 
 # Head dims
 CLASSIFIER_DIM = 256
