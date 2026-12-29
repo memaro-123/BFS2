@@ -4,7 +4,7 @@ Loads ``m-a-p/MERT-v1-95M``, freezes the bottom ~70% of encoder layers plus
 the feature extractor, and attaches multi-task heads:
 
 * 5 classification heads (amp, drive, mod, delay, reverb) -> Cross-Entropy
-* 1 regression head (24-slot knob vector) -> Masked Smooth L1 / Huber
+* 1 regression head (22-slot knob vector) -> Masked Smooth L1 / Huber
 * 1 contrastive projection head (128-dim) -> InfoNCE
 
 Both streams (full mix + guitar stem) run through the shared backbone;
@@ -41,7 +41,7 @@ class DualStreamMERT(nn.Module):
         if num_classes is None:
             num_classes = {k: len(v) for k, v in train_config.rig_label_maps().items()}
 
-        self.backbone = AutoModel.from_pretrained(backbone_name)
+        self.backbone = AutoModel.from_pretrained(backbone_name, trust_remote_code=True)
         hidden_size = self.backbone.config.hidden_size
 
         # ---- freeze feature extractor ----

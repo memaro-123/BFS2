@@ -24,7 +24,7 @@ PAIRS = [
     ("drive", "bank2_drive_off.json", "bank2_drive_on.json", "insert"),
 ]
 
-# Expected primary leaf paths per pair, derived from current config hypotheses.
+
 def expected_paths(pair_id):
     if pair_id == "gain":
         return {"sigPath:AmpHead.param[0]", "embedded:bias.preamp.params[13]"}
@@ -98,7 +98,6 @@ def _emb_block_id(inner, block_idx):
 def label_path(raw_path, inner_a, inner_b):
     """Turn a flattened leaf path into a semantic primary path where possible."""
     parts = raw_path.split(".")
-    # sigPath[i].param[j].value / sigPath[i].active / sigPath[i].dspId ...
     if parts[0].startswith("sigPath["):
         try:
             mod_idx = int(parts[0][len("sigPath["):-1])
@@ -112,7 +111,6 @@ def label_path(raw_path, inner_a, inner_b):
                 p_idx = parts[1]
             return f"sigPath:{label}.param[{_param_id(inner_a, mod_idx, p_idx)}]"
         return f"sigPath:{label}." + ".".join(parts[1:])
-    # embedded[0].ampData.sigPath.blocks.items[i].params[j].value
     if parts[0].startswith("embedded[") and len(parts) >= 6 and parts[-2].startswith("params["):
         try:
             b_idx = int(parts[4][len("items["):-1])

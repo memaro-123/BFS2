@@ -5,6 +5,7 @@ import os
 import tempfile
 
 import numpy as np
+from scipy.signal import correlate
 import soundfile as sf
 
 from . import config
@@ -40,7 +41,6 @@ class Host:
         self.renders += 1
         return np.asarray(y, dtype=np.float32)
 
-    # -- latency ------------------------------------------------------------
     def measure_lag(self, sample_rate=config.SAMPLE_RATE):
         """FFT cross-correlation lag of the currently loaded chain, using a
         deterministic white-noise probe. Returns lag in samples (0..MAX_LAG).
@@ -72,11 +72,8 @@ def _fft_correlation(dry, wet):
     Direct computation is O(MAX_LAG * n) ~ 45M multiply-adds, run once per
     chain signature; unambiguous and fast enough in numpy.
     """
-    out = np.empty(MAX_LAG + 1, dtype=np.float64)
-    nd = len(dry)
-    for k in range(MAX_LAG + 1):
-        out[k] = float(np.dot(dry, wet[k:k + nd]))
-    return out
+    corr = correlate(wet, dry, mode='valid', method='fft')
+    return np.asarray(corr[:MAX_LAG + 1], dtype=np.float64)
 
 
 def render_aligned(host, dry_mono, sample_rate, lag):

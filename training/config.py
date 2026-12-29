@@ -11,8 +11,8 @@ from pathlib import Path
 # Paths
 # ---------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent.parent
-RENDERS_DIR = ROOT / "renders_v52"
-DATASET_DIR = ROOT / "dataset_ready"
+RENDERS_DIR = Path.home() / "datasets" / "bfs2" / "renders_v52"
+DATASET_DIR = Path.home() / "datasets" / "bfs2" / "dataset_ready"
 DI_DIR = DATASET_DIR / "di_clips"
 BACKING_DIR = DATASET_DIR / "backing_tracks"
 CHECKPOINT_DIR = ROOT / "training" / "checkpoints"
@@ -25,8 +25,9 @@ BACKBONE = "m-a-p/MERT-v1-95M"
 SAMPLE_RATE = 16000          # MERT native rate (resample from 44.1kHz)
 CLIP_SECONDS = 5.0           # Matches rendered 5.0s clips (blueprint v6.0)
 CLIP_SAMPLES = int(SAMPLE_RATE * CLIP_SECONDS)  # 80000
-NUM_SLOTS = 24
-SLOT23_VALUE = 0.5
+NUM_SLOTS = 22
+OUTPUT_TRIM_SLOT = 21            # fixed 0.5 at inference -> not trained
+SLOT23_VALUE = 0.5               # renamed legacy name; value of slot 21
 
 # Head dims
 CLASSIFIER_DIM = 256
@@ -90,6 +91,8 @@ class DataConfig:
     gradient_accumulation: int = 8          # effective batch ~8
     num_workers: int = 2
     pin_memory: bool = True
+    prefetch_factor: int = 2
+    persistent_workers: bool = True
     seed: int = 52
 
 
@@ -109,10 +112,12 @@ GRADIENT_CHECKPOINTING = True
 
 # Loss weights
 W_CE = 1.0
-W_REG = 1.0
+W_REG = 20.0
 W_CON = 1.0
+HUBER_DELTA = 0.1
 INFO_NCE_TEMP = 0.07
 LABEL_SMOOTHING = 0.1
+IGNORE_INDEX = -100
 
 # Validation acceptance
 TOP3_RECALL_TARGET = 0.85

@@ -23,7 +23,7 @@ from .preset import Catalog, PresetBuilder
 # 28 was tested and proved ~28% slower per clip than 10-12 due to tail-end
 # latency creep; with done_cache.json, respawn overhead is ~9.2s
 # (9.0s load_plugin + 0.2s delay), making 10 the optimal limit.
-BATCH_RENDER_LIMIT = 10
+BATCH_RENDER_LIMIT = 50
 MAX_ATTEMPTS = 5
 BACKOFF = [1, 2, 4, 8]
 

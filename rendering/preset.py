@@ -100,11 +100,11 @@ def template_positions(template_bytes):
     """Cached ``split_preset`` offsets + tail size-field offsets for a template."""
     start, end, _old = split_preset(template_bytes)
     tail = template_bytes[end:]
-    f1 = end + tail.find(b'Comp0') + 12
-    f2 = end + tail.find(b'Cont') + 4
-    if f1 < end or f2 < end:
+    off1 = tail.find(b'Comp0')
+    off2 = tail.find(b'Cont')
+    if off1 < 0 or off2 < 0:
         raise ValueError("tail size fields not found")
-    return (start, end, f1, f2)
+    return (start, end, end + off1 + 12, end + off2 + 4)
 
 
 def get_inner(outer):
@@ -202,11 +202,11 @@ class Template:
         self.bytes = open(path, 'rb').read()
         _s, _e, self.outer = split_preset(self.bytes)
         tail = self.bytes[_e:]
-        _f1 = _e + tail.find(b'Comp0') + 12
-        _f2 = _e + tail.find(b'Cont') + 4
-        if _f1 < _e or _f2 < _e:
+        _off1 = tail.find(b'Comp0')
+        _off2 = tail.find(b'Cont')
+        if _off1 < 0 or _off2 < 0:
             raise ValueError("tail size fields not found")
-        self.positions = (_s, _e, _f1, _f2)
+        self.positions = (_s, _e, _e + _off1 + 12, _e + _off2 + 4)
         inner = get_inner(self.outer)
         self.gate = _find_module(inner['sigPath'], config.ANALYTICAL['gate_noise'])
         self.amp_head = _find_module(inner['sigPath'], 'BiasAmp2', 0)
@@ -460,10 +460,6 @@ class PresetBuilder:
                         raise ValueError(f"readback eq value {q['value']} != {wval}")
         return inner
 
-
-# ---------------------------------------------------------------------------
-# GlobalPresets bank exporter (desktop-app preset bank layout)
-# ---------------------------------------------------------------------------
 
 def _default_global_presets_dir():
     """Locate BIAS FX 2's GlobalPresets dir on Windows or WSL."""

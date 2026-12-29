@@ -2,7 +2,7 @@
 
 Combines:
 * Cross-Entropy over 5 rig classification heads (label smoothing)
-* Masked Smooth L1 / Huber over the 24-slot knob vector (active slots only)
+* Masked Smooth L1 / Huber over the 22-slot knob vector (active slots only)
 * InfoNCE contrastive loss over per-stream embeddings
 
 Total: L = w_ce * L_ce + w_reg * L_reg + w_con * L_con
@@ -16,18 +16,20 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from . import config as train_config
 from .model import contrastive_loss
 
 
 class MultiTaskLoss(nn.Module):
     def __init__(
         self,
-        w_ce: float = 1.0,
-        w_reg: float = 1.0,
-        w_con: float = 1.0,
-        label_smoothing: float = 0.1,
-        temperature: float = 0.07,
-        huber_delta: float = 1.0,
+        w_ce: float = train_config.W_CE,
+        w_reg: float = train_config.W_REG,
+        w_con: float = train_config.W_CON,
+        label_smoothing: float = train_config.LABEL_SMOOTHING,
+        temperature: float = train_config.INFO_NCE_TEMP,
+        huber_delta: float = train_config.HUBER_DELTA,
+        ignore_index: int = train_config.IGNORE_INDEX,
     ):
         super().__init__()
         self.w_ce = w_ce
@@ -36,16 +38,31 @@ class MultiTaskLoss(nn.Module):
         self.label_smoothing = label_smoothing
         self.temperature = temperature
         self.huber_delta = huber_delta
+        self.ignore_index = ignore_index
 
     def ce_loss(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
-        return F.cross_entropy(logits, targets, label_smoothing=self.label_smoothing)
+        valid = targets != self.ignore_index
+        if not valid.any():
+            return logits.sum() * 0.0
+        return F.cross_entropy(
+            logits[valid],
+            targets[valid],
+            label_smoothing=self.label_smoothing,
+        )
 
     def rig_loss(self, logits: Dict[str, torch.Tensor], targets: Dict[str, torch.Tensor]) -> torch.Tensor:
-        total = 0.0
+        first_logits = next(iter(logits.values()))
+        total = first_logits.sum() * 0.0
         n = 0
         for key in logits:
-            total = total + self.ce_loss(logits[key], targets[key])
-            n += 1
+            valid = targets[key] != self.ignore_index
+            if valid.any():
+                total = total + F.cross_entropy(
+                    logits[key][valid],
+                    targets[key][valid],
+                    label_smoothing=self.label_smoothing,
+                )
+                n += 1
         return total / max(n, 1)
 
     def slot_loss(self, pred_slots: torch.Tensor, target_slots: torch.Tensor, active_mask: torch.Tensor) -> torch.Tensor:

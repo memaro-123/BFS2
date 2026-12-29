@@ -44,7 +44,7 @@ def main() -> int:
     model = DualStreamMERT().to(device)
     criterion = MultiTaskLoss().to(device)
 
-    state = torch.load(str(args.checkpoint), map_location=device)
+    state = torch.load(str(args.checkpoint), map_location=device, weights_only=False)
     model.load_state_dict(state["model"])
     print(f"[eval] loaded checkpoint from {args.checkpoint} (epoch {state.get('epoch', '?')})")
 

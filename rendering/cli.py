@@ -100,7 +100,6 @@ def cmd_status(args):
     eta = (remaining / rate_sum) if rate_sum > 0 else None
     lines.append(f"TOTAL: {total_done}/{total_target} ({(100.0 * total_done / max(total_target, 1)):.1f}%) "
                  f"failed={total_failed} remaining={remaining} aggregate_rate={rate_sum:.3f}/s ETA={_fmt_eta(eta)}")
-    # Supervisor liveness (best effort).
     pid_file = root / "supervisor.pid"
     if pid_file.exists():
         try:
@@ -210,6 +209,8 @@ def cmd_verify(args):
                 if rec.get('status') != 'done':
                     continue
                 checked += 1
+                if args.sample and checked % max(args.sample, 1) != 0:
+                    continue
                 wet = root / rec['wet_path']
                 if not wet.exists():
                     problems.append(f"pass{pass_id}/{shard} idx {index}: missing {wet}")
@@ -225,8 +226,6 @@ def cmd_verify(args):
                     problems.append(f"pass{pass_id}/{shard} idx {index}: silent peak={rec.get('peak')}")
                 if pass_id != 3 and rec.get('clip_frac', 0) > 0.05:
                     problems.append(f"pass{pass_id}/{shard} idx {index}: clipping {rec.get('clip_frac')}")
-                if args.sample and checked % max(args.sample, 1) != 0:
-                    continue
     print(f"checked {checked} done records, {len(problems)} problems")
     for p in problems[:50]:
         print(" ", p)
