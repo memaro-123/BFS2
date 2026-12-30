@@ -56,3 +56,14 @@ training/logs/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Stage 2 / RoFormer / Training Checkpoints & Scratch
+*.ckpt
+*.bak
+dataset_ready/roformer_models/
+saved_models/
+stage2/outputs/
+stage2/.tmp/
+training/checkpoints_ft/
+training/backups/
+.kilo/

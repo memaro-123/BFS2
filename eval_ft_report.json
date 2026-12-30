@@ -1,0 +1,27 @@
+{
+  "checkpoint": "training/checkpoints_ft/best.pt",
+  "n_samples": {
+    "amp": 1505,
+    "drive": 2056,
+    "mod": 2056,
+    "delay": 2056,
+    "reverb": 2056
+  },
+  "top1": {
+    "amp": 0.9129568106312292,
+    "drive": 0.8127431906614786,
+    "mod": 0.9790856031128404,
+    "delay": 0.9012645914396887,
+    "reverb": 0.9333657587548638
+  },
+  "top3": {
+    "amp": 0.9900332225913622,
+    "drive": 0.9688715953307393,
+    "mod": 1.0,
+    "delay": 1.0,
+    "reverb": 1.0
+  },
+  "full_rig_top1": 0.6764119601328904,
+  "full_rig_n": 1505,
+  "slot_mae_active": 0.1308359741896036
+}
