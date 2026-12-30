@@ -462,15 +462,12 @@ class PresetBuilder:
 
 
 def _default_global_presets_dir():
-    """Locate BIAS FX 2's GlobalPresets dir on Windows or WSL."""
-    candidates = [
-        Path("/mnt/c/Users/andre/OneDrive/Documents/PositiveGrid/BIAS_FX2/GlobalPresets"),
-        Path(r"C:\Users\andre\OneDrive\Documents\PositiveGrid\BIAS_FX2\GlobalPresets"),
-    ]
-    for cand in candidates:
-        if cand.is_dir():
-            return cand
-    return candidates[0]
+    """Locate BIAS FX 2's GlobalPresets dir."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    import project_paths as pp
+    return pp.GLOBAL_PRESETS_DIR
 
 
 def _now_iso():

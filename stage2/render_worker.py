@@ -19,6 +19,9 @@ import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import project_paths as pp
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
@@ -28,27 +31,21 @@ import torchaudio
 
 from rendering import config as render_config
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = pp.ROOT
 JSON_PREFIX = "__STAGE2_JSON__:"
 
 
 def default_win_python() -> Path:
     if os.name == "nt":
         return Path(sys.executable)
-    cand = ROOT / ".venv_win" / "Scripts" / "python.exe"
+    cand = pp.WIN_PYTHON
     if cand.exists():
         return cand
     raise FileNotFoundError(f"Windows venv python not found at {cand}; pass --win-python")
 
 
 def _to_worker_path(path: Path) -> str:
-    """Translate WSL /mnt/<drive>/... path to <DRIVE>:\\... when running under WSL."""
-    s = str(path.resolve())
-    if os.name != "nt" and s.startswith("/mnt/") and len(s) > 6 and s[6] == "/":
-        drive = s[5].upper()
-        rest = s[7:].replace("/", "\\")
-        return f"{drive}:\\{rest}"
-    return s
+    return pp.to_windows_path(path)
 
 
 def _worker_main(renders_dir: Optional[Path]) -> int:

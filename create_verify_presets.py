@@ -9,14 +9,15 @@ from datetime import datetime
 
 # Import from rendering module
 import sys
-sys.path.insert(0, '/mnt/c/Users/andre/ai slop')
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rendering import config
 from rendering.preset import Catalog, PresetBuilder, pg_dumps, split_preset, get_inner, set_inner, build_preset, embedded_block, export_global_preset_bank
 from rendering.config import AMP_PANEL_PARAMS, SLOT_CAB_PARAM, DRIVE_PARAM_IDS, CHORUS_PARAM_IDS, DELAY_PARAM_IDS, REVERB_PARAM_IDS, COMP_PARAM_ID, GATE_PARAM_ID
 from rendering import audio as audio_mod
 
 # ---- Configuration ----
-GLOBAL_PRESETS_DIR = Path(r"C:\Users\andre\OneDrive\Documents\PositiveGrid\BIAS_FX2\GlobalPresets")
+import project_paths as _pp
+GLOBAL_PRESETS_DIR = _pp.GLOBAL_PRESETS_DIR
 BANK_NAME = "Verify_Mappings"
 BANK_FOLDER = str(uuid.uuid4()).upper()
 

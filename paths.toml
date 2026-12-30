@@ -1,0 +1,28 @@
+# Central path configuration for BIAS FX 2 Tone Matcher.
+# Override any key locally in `paths.local.toml` (gitignored) or via `BFS2_*` env vars.
+# Supported placeholders: {ROOT}, {HOME}, {WIN_HOME}
+
+[windows]
+vst3_path = "C:\\Program Files\\Common Files\\VST3\\BIAS FX 2_x64.vst3"
+win_python = "{ROOT}/.venv_win/Scripts/python.exe"
+global_presets_dirs = [
+  "{WIN_HOME}/OneDrive/Documents/PositiveGrid/BIAS_FX2/GlobalPresets",
+  "{WIN_HOME}/Documents/PositiveGrid/BIAS_FX2/GlobalPresets",
+]
+
+[data]
+dataset_dir = "{ROOT}/dataset_ready"
+renders_dir = "{ROOT}/renders_v52"
+roformer_model_dir = "{ROOT}/dataset_ready/roformer_models"
+# Fallback search paths when dataset lives outside the repo (e.g., ~/datasets/bfs2):
+alt_dataset_dirs = ["{HOME}/datasets/bfs2/dataset_ready"]
+alt_renders_dirs = ["{HOME}/datasets/bfs2/renders_v52"]
+
+[training]
+checkpoint_dir = "{ROOT}/training/checkpoints"
+checkpoint_ft_dir = "{ROOT}/training/checkpoints_ft"
+log_dir = "{ROOT}/training/logs"
+
+[stage2]
+out_dir = "{ROOT}/stage2/outputs"
+scratch_dir = "{ROOT}/stage2/.tmp"

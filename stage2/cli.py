@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import argparse
 import sys
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import project_paths as pp
 
 import torch
 
@@ -15,15 +18,15 @@ from .separation import load_audio_mono_44k, select_best_window, separate_guitar
 
 
 def _default_checkpoint() -> Path:
-    ft = train_config.ROOT / "training" / "checkpoints_ft" / "best.pt"
+    ft = pp.CHECKPOINT_FT_DIR / "best.pt"
     if ft.exists():
         return ft
-    return train_config.CHECKPOINT_DIR / "best.pt"
+    return pp.CHECKPOINT_DIR / "best.pt"
 
 
 def _default_model_dir() -> Path:
-    repo_dir = render_config.DATASET_DIR / "roformer_models"
-    home_dir = train_config.DATASET_DIR / "roformer_models"
+    repo_dir = pp.DATASET_DIR / "roformer_models"
+    home_dir = pp.DATASET_DIR / "roformer_models"
     if (repo_dir / "BS-Roformer-SW.ckpt").exists():
         return repo_dir
     if (home_dir / "BS-Roformer-SW.ckpt").exists():
@@ -32,8 +35,8 @@ def _default_model_dir() -> Path:
 
 
 def _default_di_dir() -> Path:
-    repo_dir = render_config.DI_ROOT
-    home_dir = train_config.DI_DIR
+    repo_dir = pp.DI_ROOT
+    home_dir = pp.DI_ROOT
     if repo_dir.exists():
         return repo_dir
     if home_dir.exists():
@@ -51,7 +54,7 @@ def main(argv=None) -> int:
     ap.add_argument("--num-di", type=int, default=1, help="Number of matched DI clips per BO eval (default: 1)")
     ap.add_argument("--di-dir", type=Path, default=_default_di_dir())
     ap.add_argument("--model-dir", type=Path, default=_default_model_dir(), help="Directory containing BS-Roformer-SW.ckpt")
-    ap.add_argument("--out-dir", type=Path, default=render_config.ROOT / "stage2" / "outputs")
+    ap.add_argument("--out-dir", type=Path, default=pp.STAGE2_OUT_DIR)
     ap.add_argument("--max-iter", type=int, default=48)
     ap.add_argument("--top-k-rigs", type=int, default=4)
     ap.add_argument("--trust-delta", type=float, default=0.25)

@@ -48,6 +48,7 @@ training/checkpoints/
 training/logs/
 
 # Secrets / local config
+paths.local.toml
 .env
 .env.*
 !.env.example

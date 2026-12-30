@@ -1,18 +1,22 @@
 """Blueprint v5.2 constants: devices, bounds, pass targets, Pass 4 templates."""
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DATASET_DIR = ROOT / "dataset_ready"
-DI_ROOT = DATASET_DIR / "di_clips"
-TEMPLATES_DIR = DATASET_DIR / "templates_v52"
-STATES_DIR = DATASET_DIR / "reamp_presets" / "states"
-CATALOG_PATH = DATASET_DIR / "bias_schema_catalog.json"
-RENDERS_DIR = ROOT / "renders_v52"
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import project_paths as pp
+
+ROOT = pp.ROOT
+DATASET_DIR = pp.DATASET_DIR
+DI_ROOT = pp.DI_ROOT
+TEMPLATES_DIR = pp.TEMPLATES_DIR
+STATES_DIR = pp.STATES_DIR
+CATALOG_PATH = pp.CATALOG_PATH
+RENDERS_DIR = pp.RENDERS_DIR
 STOP_FILE = RENDERS_DIR / "STOP"
 SUPERVISOR_PID = RENDERS_DIR / "supervisor.pid"
 SUPERVISOR_LOG = RENDERS_DIR / "supervisor.log"
 
-VST3_PATH = r"C:\Program Files\Common Files\VST3\BIAS FX 2_x64.vst3"
+VST3_PATH = pp.VST3_PATH
 SAMPLE_RATE = 44100
 GAIN_DB = -12.0
 BUFFER_SIZE = 512

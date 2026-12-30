@@ -6,17 +6,20 @@ Values match PROJECT_BLUEPRINT v6.0 §6 (Stage 1 Training) and are tuned for a
 
 from dataclasses import dataclass
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import project_paths as pp
 
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-ROOT = Path(__file__).resolve().parent.parent
-RENDERS_DIR = Path.home() / "datasets" / "bfs2" / "renders_v52"
-DATASET_DIR = Path.home() / "datasets" / "bfs2" / "dataset_ready"
-DI_DIR = DATASET_DIR / "di_clips"
-BACKING_DIR = DATASET_DIR / "backing_tracks"
-CHECKPOINT_DIR = ROOT / "training" / "checkpoints"
-LOG_DIR = ROOT / "training" / "logs"
+ROOT = pp.ROOT
+RENDERS_DIR = pp.RENDERS_DIR
+DATASET_DIR = pp.DATASET_DIR
+DI_DIR = pp.DI_ROOT
+BACKING_DIR = pp.BACKING_DIR
+CHECKPOINT_DIR = pp.CHECKPOINT_DIR
+LOG_DIR = pp.LOG_DIR
 
 # ---------------------------------------------------------------------------
 # Model
