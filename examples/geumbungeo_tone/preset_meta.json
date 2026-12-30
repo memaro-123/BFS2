@@ -1,0 +1,19 @@
+{
+    "add_time": "2026-12-29T20:01:56.865-08:00",
+    "author": "Stage2 BO",
+    "is_new": false,
+    "licenseTierReq": {
+        "Fx2LE": false,
+        "Fx2License": 3,
+        "celestion_classic": false,
+        "expansion_acoustic": false,
+        "expansion_bass": false,
+        "expansion_jhs": false,
+        "expansion_metal": false,
+        "expansion_modern_metal": false,
+        "jimi_hendrix": false,
+        "modern_vintage": false
+    },
+    "modified_time": "2026-12-29T20:01:56.866-08:00",
+    "name": "Geumbungeo Tone"
+}
