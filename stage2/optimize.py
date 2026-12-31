@@ -66,7 +66,7 @@ def predict_stage1(
         order = np.argsort(-probs)
         ranked[head] = [(idx_to_label[head][int(i)], float(probs[i])) for i in order]
     p0 = out["slots"][0].float().cpu().numpy().astype(np.float64)
-    p0[train_config.OUTPUT_TRIM_SLOT] = render_config.SLOT23_VALUE
+    p0[train_config.OUTPUT_TRIM_SLOT] = render_config.SLOT21_VALUE
     return ranked, np.clip(p0, 0.0, 1.0)
 
 
@@ -173,7 +173,7 @@ def slot_musical_bounds(rig_ids: Dict[str, object]) -> Dict[int, Tuple[float, fl
 
 def clamp_slots(slots: np.ndarray, bounds: Dict[int, Tuple[float, float]]) -> np.ndarray:
     out = np.asarray(slots, dtype=np.float64).copy()
-    out[train_config.OUTPUT_TRIM_SLOT] = render_config.SLOT23_VALUE
+    out[train_config.OUTPUT_TRIM_SLOT] = render_config.SLOT21_VALUE
     for s in range(train_config.NUM_SLOTS):
         if s == train_config.OUTPUT_TRIM_SLOT:
             continue

@@ -20,7 +20,7 @@ class Host:
     def __init__(self, vst3_path=None):
         import pedalboard as pb
         self._pb = pb
-        self.plugin = pb.load_plugin(vst3_path or config.VST3_PATH)
+        self.plugin = pb.load_plugin(str(vst3_path or config.VST3_PATH))
         self.renders = 0
 
     def load_preset_file(self, path):
