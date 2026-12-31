@@ -1,0 +1,1171 @@
+{
+  "output_name": "Polyphia_The_Worst",
+  "bank_folder": "39BC89BD-6908-463D-88FE-2767863D6092",
+  "preset_uuid": "DFFA509A-6BEE-4439-997E-075BE8994C8B",
+  "best_rig_ids": {
+    "amp": "crunch_lead800",
+    "gate": false,
+    "comp": null,
+    "drive": "od_klon_bd",
+    "post_eq": true,
+    "chorus": null,
+    "delay": null,
+    "reverb": "reverb_plate"
+  },
+  "best_slots": [
+    0.0,
+    0.0,
+    0.25,
+    0.4577176034959668,
+    0.85,
+    0.6359011233979639,
+    0.25,
+    0.6349110541409007,
+    0.4474063628722112,
+    0.2744140625,
+    0.75,
+    0.491193756743207,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.65,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "best_device_params": {
+    "AmpCab": {
+      "9": 0.5589940183265323
+    },
+    "FX2.DigitalReverb": {
+      "3": 0.550000011920929
+    }
+  },
+  "best_eq_params": [
+    0.6555643715977095,
+    0.33364932890935944,
+    0.6039623008779397,
+    0.6913096992037268
+  ],
+  "best_metrics": {
+    "fdl": 0.9118744134902954,
+    "mod": 0.3586104391142726,
+    "mert": 0.1883203387260437,
+    "total": 1.6471255300566554,
+    "prior": 0.02218997858647205,
+    "loss": 1.6693155086431275
+  },
+  "stage1_top_amp": [
+    [
+      "crunch_lead800",
+      0.5648130774497986
+    ],
+    [
+      "clean_blackface",
+      0.2540844678878784
+    ],
+    [
+      "highgain_treadplate",
+      0.11157183349132538
+    ]
+  ],
+  "stage1_top_drive": [
+    [
+      "od_klon_bd",
+      0.31854769587516785
+    ],
+    [
+      "__none__",
+      0.28387609124183655
+    ],
+    [
+      "od_ts9",
+      0.2513161301612854
+    ]
+  ],
+  "stage1_p0": [
+    0.5078125,
+    0.442138671875,
+    0.443115234375,
+    0.60595703125,
+    0.669921875,
+    0.59912109375,
+    0.497802734375,
+    0.53564453125,
+    0.5908203125,
+    0.5244140625,
+    0.607421875,
+    0.53173828125,
+    0.400634765625,
+    0.357177734375,
+    0.27978515625,
+    0.388671875,
+    0.282958984375,
+    0.1748046875,
+    0.50830078125,
+    0.491943359375,
+    0.2105712890625,
+    0.5
+  ],
+  "history": [
+    {
+      "phase": "screen",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.139942725499471,
+        "mod": 0.4423598190769553,
+        "mert": 0.19517385959625244,
+        "total": 1.9726502637689312,
+        "prior": 0.0,
+        "loss": 1.9726502637689312
+      },
+      "cached": false
+    },
+    {
+      "phase": "screen",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": null,
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.333436648050944,
+        "mod": 0.3299694750458002,
+        "mert": 0.34643980860710144,
+        "total": 2.3562857403109474,
+        "prior": 8.058547973632812e-05,
+        "loss": 2.3563663257906837
+      },
+      "cached": false
+    },
+    {
+      "phase": "screen",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_ts9",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.121748447418213,
+        "mod": 0.42403258569538593,
+        "mert": 0.2634233236312866,
+        "total": 2.072627680376172,
+        "prior": 6.198883056640625e-05,
+        "loss": 2.0726896692067385
+      },
+      "cached": false
+    },
+    {
+      "phase": "screen",
+      "rig_ids": {
+        "amp": "clean_blackface",
+        "gate": false,
+        "comp": "comp_studio",
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.1781973838806152,
+        "mod": 0.49458607472479343,
+        "mert": 0.28431254625320435,
+        "total": 2.2414085511118174,
+        "prior": 0.0001954400198800221,
+        "loss": 2.241603991131697
+      },
+      "cached": false
+    },
+    {
+      "phase": "screen_fx",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.1927123467127483,
+        "mod": 0.4611653108149767,
+        "mert": 0.1920568346977234,
+        "total": 2.037991326923172,
+        "prior": 6.198883056640625e-05,
+        "loss": 2.0380533157537384
+      },
+      "cached": false
+    },
+    {
+      "phase": "screen_fx",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.139942725499471,
+        "mod": 0.4423598190769553,
+        "mert": 0.19517385959625244,
+        "total": 1.9726502637689312,
+        "prior": 6.198883056640625e-05,
+        "loss": 1.9727122525994976
+      },
+      "cached": true
+    },
+    {
+      "phase": "core_lhs",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.2782275676727295,
+        "mod": 0.4336033295840025,
+        "mert": 0.23243790864944458,
+        "total": 2.176706714555621,
+        "prior": 0.014479044581065872,
+        "loss": 2.1911857591366872
+      },
+      "cached": false
+    },
+    {
+      "phase": "core_lhs",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.268741210301717,
+        "mod": 0.6893890602514148,
+        "mert": 0.326231986284256,
+        "total": 2.6105942431216436,
+        "prior": 0.013026330789547215,
+        "loss": 2.623620573911191
+      },
+      "cached": false
+    },
+    {
+      "phase": "core_lhs",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9501840472221375,
+        "mod": 0.4282300267368555,
+        "mert": 0.23387956619262695,
+        "total": 1.8461732063442469,
+        "prior": 0.010782174252599483,
+        "loss": 1.8569553805968464
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.0745387474695842,
+        "mod": 0.4279723595827818,
+        "mert": 0.26492056250572205,
+        "total": 2.0323522320638103,
+        "prior": 0.013911301528808775,
+        "loss": 2.046263533592619
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.1967869997024536,
+        "mod": 0.5256971605122089,
+        "mert": 0.2876014709472656,
+        "total": 2.297687102109194,
+        "prior": 0.026783453017264765,
+        "loss": 2.3244705551264584
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.523175835609436,
+        "mod": 0.3363110087811947,
+        "mert": 0.33702099323272705,
+        "total": 2.533528830856085,
+        "prior": 0.02411170821019155,
+        "loss": 2.557640539066276
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.1389416456222534,
+        "mod": 0.5044710291549563,
+        "mert": 0.2323894500732422,
+        "total": 2.108191574923694,
+        "prior": 0.010625511167873853,
+        "loss": 2.118817086091568
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9347755114237467,
+        "mod": 0.4400573307648301,
+        "mert": 0.20302841067314148,
+        "total": 1.7808896635348597,
+        "prior": 0.008089616785898686,
+        "loss": 1.7889792803207583
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.0814944903055828,
+        "mod": 0.4813620261847973,
+        "mert": 0.22172686457633972,
+        "total": 2.0063102456430597,
+        "prior": 0.013010711051218241,
+        "loss": 2.019320956694278
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9599528312683105,
+        "mod": 0.4795894976705313,
+        "mert": 0.22216582298278809,
+        "total": 1.883873974904418,
+        "prior": 0.00941359077087407,
+        "loss": 1.893287565675292
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.2920878330866497,
+        "mod": 0.5195527821779251,
+        "mert": 0.25784236192703247,
+        "total": 2.32732533911864,
+        "prior": 0.010397324051430838,
+        "loss": 2.3377226631700707
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.414514382680257,
+        "mod": 0.3558424152433872,
+        "mert": 0.26411500573158264,
+        "total": 2.2985868093868094,
+        "prior": 0.013780540557604247,
+        "loss": 2.3123673499444135
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9450004895528158,
+        "mod": 0.44067363627254963,
+        "mert": 0.25148874521255493,
+        "total": 1.8886516162504754,
+        "prior": 0.010715333888500031,
+        "loss": 1.8993669501389754
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9488605459531149,
+        "mod": 0.45721683744341135,
+        "mert": 0.2206478714942932,
+        "total": 1.8473731263851128,
+        "prior": 0.006985407686404867,
+        "loss": 1.8543585340715176
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9906685749689738,
+        "mod": 0.4659923017024994,
+        "mert": 0.21726781129837036,
+        "total": 1.8911964992682138,
+        "prior": 0.01135028558910401,
+        "loss": 1.9025467848573179
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9871629675229391,
+        "mod": 0.47523617651313543,
+        "mert": 0.25492116808891296,
+        "total": 1.9722414802139006,
+        "prior": 0.015110394915642112,
+        "loss": 1.9873518751295427
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.0653421878814697,
+        "mod": 0.47980903275310993,
+        "mert": 0.216666579246521,
+        "total": 1.9784843791276217,
+        "prior": 0.01623621525919822,
+        "loss": 1.9947205943868198
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.2997981707255046,
+        "mod": 0.6088773533701897,
+        "mert": 0.28958991169929504,
+        "total": 2.4878553474942846,
+        "prior": 0.015914931103721226,
+        "loss": 2.503770278598006
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9593956669171652,
+        "mod": 0.44038836751133204,
+        "mert": 0.2138773798942566,
+        "total": 1.8275387942170105,
+        "prior": 0.01255032171386076,
+        "loss": 1.8400891159308712
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.0163765748341878,
+        "mod": 0.44963038247078657,
+        "mert": 0.2454213798046112,
+        "total": 1.9568497169141967,
+        "prior": 0.014417831062218889,
+        "loss": 1.9712675479764157
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 1.1671191851298015,
+        "mod": 0.3916868092492223,
+        "mert": 0.27512192726135254,
+        "total": 2.109049848901729,
+        "prior": 0.014880795487860874,
+        "loss": 2.12393064438959
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9339438478151957,
+        "mod": 0.3830268867313862,
+        "mert": 0.20251092314720154,
+        "total": 1.7219925808409848,
+        "prior": 0.015739957035097087,
+        "loss": 1.737732537876082
+      },
+      "cached": false
+    },
+    {
+      "phase": "core",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": false,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9329147934913635,
+        "mod": 0.3951546549797058,
+        "mert": 0.2020939290523529,
+        "total": 1.7322573065757751,
+        "prior": 0.01349526140964043,
+        "loss": 1.7457525679854156
+      },
+      "cached": false
+    },
+    {
+      "phase": "fx_init",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9346709052721659,
+        "mod": 0.384754684753716,
+        "mert": 0.20249825716018677,
+        "total": 1.9167994467231133,
+        "prior": 0.015739957035097087,
+        "loss": 1.9325394037582104
+      },
+      "cached": false
+    },
+    {
+      "phase": "fx_lhs",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9363162716229757,
+        "mod": 0.38012871984392405,
+        "mert": 0.19251567125320435,
+        "total": 1.8915406938952706,
+        "prior": 0.01696135012477464,
+        "loss": 1.9085020440200453
+      },
+      "cached": false
+    },
+    {
+      "phase": "fx_lhs",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9439155658086141,
+        "mod": 0.39573248010128736,
+        "mert": 0.24364259839057922,
+        "total": 2.0247994827417037,
+        "prior": 0.01895811021430495,
+        "loss": 2.0437575929560086
+      },
+      "cached": false
+    },
+    {
+      "phase": "fx_lhs",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.943352739016215,
+        "mod": 0.39481102861464024,
+        "mert": 0.24964967370033264,
+        "total": 2.0348686293388405,
+        "prior": 0.019494961429079506,
+        "loss": 2.05436359076792
+      },
+      "cached": false
+    },
+    {
+      "phase": "fx",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9383503397305807,
+        "mod": 0.3738553561270237,
+        "mert": 0.18980661034584045,
+        "total": 1.8787465946127972,
+        "prior": 0.01748675371171147,
+        "loss": 1.8962333483245086
+      },
+      "cached": false
+    },
+    {
+      "phase": "fx",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9388402899106344,
+        "mod": 0.37476066779345274,
+        "mert": 0.18992957472801208,
+        "total": 1.8808404410568378,
+        "prior": 0.017965633282270858,
+        "loss": 1.8988060743391086
+      },
+      "cached": false
+    },
+    {
+      "phase": "fx",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9382779995600382,
+        "mod": 0.37390136159956455,
+        "mert": 0.18851372599601746,
+        "total": 1.8761574939514198,
+        "prior": 0.01969604270993433,
+        "loss": 1.8958535366613543
+      },
+      "cached": false
+    },
+    {
+      "phase": "fx",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9341581066449484,
+        "mod": 0.3681827802211046,
+        "mert": 0.1889190971851349,
+        "total": 1.6801790812363229,
+        "prior": 0.021450982163094857,
+        "loss": 1.7016300633994177
+      },
+      "cached": false
+    },
+    {
+      "phase": "fx",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9373029867808024,
+        "mod": 0.37268334720283747,
+        "mert": 0.1888774037361145,
+        "total": 1.8740828150572875,
+        "prior": 0.019275336337245968,
+        "loss": 1.8933581513945335
+      },
+      "cached": false
+    },
+    {
+      "phase": "fx",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9386432766914368,
+        "mod": 0.37433857936412096,
+        "mert": 0.18851536512374878,
+        "total": 1.8771818759851158,
+        "prior": 0.01997329306543509,
+        "loss": 1.8971551690505508
+      },
+      "cached": false
+    },
+    {
+      "phase": "fx",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9352167248725891,
+        "mod": 0.3681063689291477,
+        "mert": 0.19066616892814636,
+        "total": 1.8687086161226034,
+        "prior": 0.023029920427208063,
+        "loss": 1.8917385365498114
+      },
+      "cached": false
+    },
+    {
+      "phase": "fx",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.935762902100881,
+        "mod": 0.3694752911105752,
+        "mert": 0.1900925636291504,
+        "total": 1.8701609660250447,
+        "prior": 0.018504538003948218,
+        "loss": 1.8886655040289928
+      },
+      "cached": false
+    },
+    {
+      "phase": "fx",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9351315100987753,
+        "mod": 0.3696362851187587,
+        "mert": 0.18882083892822266,
+        "total": 1.8672276156333587,
+        "prior": 0.020187239173775098,
+        "loss": 1.887414854807134
+      },
+      "cached": false
+    },
+    {
+      "phase": "polish_lhs",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9801566004753113,
+        "mod": 0.3833934823051095,
+        "mert": 0.2054213285446167,
+        "total": 1.7743927398696542,
+        "prior": 0.012329534531260823,
+        "loss": 1.786722274400915
+      },
+      "cached": false
+    },
+    {
+      "phase": "polish_lhs",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9906727274258932,
+        "mod": 0.41195856779813766,
+        "mert": 0.2028929889202118,
+        "total": 1.8084172730644545,
+        "prior": 0.01661742281388294,
+        "loss": 1.8250346958783374
+      },
+      "cached": false
+    },
+    {
+      "phase": "polish_lhs",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9446892340977987,
+        "mod": 0.38403990492224693,
+        "mert": 0.19850200414657593,
+        "total": 1.7257331473131976,
+        "prior": 0.01827313477094168,
+        "loss": 1.7440062820841393
+      },
+      "cached": false
+    },
+    {
+      "phase": "polish",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9118744134902954,
+        "mod": 0.3586104391142726,
+        "mert": 0.1883203387260437,
+        "total": 1.6471255300566554,
+        "prior": 0.02218997858647205,
+        "loss": 1.6693155086431275
+      },
+      "cached": false
+    },
+    {
+      "phase": "polish",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9368841250737509,
+        "mod": 0.3615987244993448,
+        "mert": 0.19334080815315247,
+        "total": 1.6851644658794007,
+        "prior": 0.02181564424954447,
+        "loss": 1.7069801101289452
+      },
+      "cached": false
+    },
+    {
+      "phase": "polish",
+      "rig_ids": {
+        "amp": "crunch_lead800",
+        "gate": false,
+        "comp": null,
+        "drive": "od_klon_bd",
+        "post_eq": true,
+        "chorus": null,
+        "delay": null,
+        "reverb": "reverb_plate"
+      },
+      "metrics": {
+        "fdl": 0.9372713367144266,
+        "mod": 0.384060513228178,
+        "mert": 0.21047911047935486,
+        "total": 1.7422900709013143,
+        "prior": 0.021220373021472186,
+        "loss": 1.7635104439227864
+      },
+      "cached": false
+    }
+  ]
+}
